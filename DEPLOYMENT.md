@@ -57,3 +57,15 @@ CGO_ENABLED=1 go build -trimpath \
 
 - 关闭液态玻璃 WebGL 效果：登录后在右上角头像菜单关闭“液态玻璃光学效果”（保存在浏览器 localStorage `lg-glass=off`），或在系统中开启“减弱动态效果”。
 - 主题设置（管理后台 → 默认主题设置）中的所有原有选项继续生效。
+
+## 七、一键管理菜单（推荐）
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/ergou212/komari-liquid-glass/main/scripts/komari.sh)
+```
+
+首次运行会自动下载二进制、校验 SHA256、注册 systemd 服务并启动，之后输入 `komari` 打开菜单：
+安装 / 更新、启动、停止、重启、状态、日志、配置域名 + HTTPS（Caddy，开启 gzip/zstd 压缩）、取消域名、改端口、
+重置管理员密码、关闭 2FA、强制允许密码登录、备份数据、更新菜单、卸载。
+也可以直接用 `komari update`、`komari restart`、`komari status`、`komari log`。
+已有手动配置的 `komari.service` 和 Caddy 反代时，菜单会自动识别安装目录、端口和域名，不会覆盖。
