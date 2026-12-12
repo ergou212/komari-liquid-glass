@@ -1,6 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <script>
+      /* 启动诊断：手机浏览器没有控制台。页面 8 秒后仍是空白时，把捕获到的脚本 / 资源错误显示出来，正常加载时什么都不显示。 */
+      (function () {
+        var errs = [];
+        window.__kmBootErrors = errs;
+        window.addEventListener("error", function (e) {
+          var t = e && e.target;
+          if (t && t !== window && (t.src || t.href)) errs.push("资源加载失败: " + (t.src || t.href));
+          else errs.push(String((e && e.message) || "error") + (e && e.filename ? " @ " + e.filename + ":" + e.lineno + ":" + e.colno : ""));
+        }, true);
+        window.addEventListener("unhandledrejection", function (e) {
+          var r = e && e.reason;
+          errs.push("Promise: " + String((r && (r.stack || r.message)) || r));
+        });
+        setTimeout(function () {
+          var root = document.getElementById("root");
+          if (!root || root.children.length) return;
+          var box = document.createElement("pre");
+          box.style.cssText = "white-space:pre-wrap;word-break:break-all;margin:16px;padding:16px;border-radius:12px;background:#fff3f2;color:#b42318;font:12px/1.5 ui-monospace,Menlo,monospace";
+          box.textContent = "页面没有加载成功，请把这段信息截图发给管理员：\n\n" + navigator.userAgent + "\n\n" + (errs.length ? errs.join("\n\n") : "没有捕获到错误（脚本可能没有执行，例如被拦截或浏览器过旧）");
+          document.body.appendChild(box);
+        }, 8000);
+      })();
+    </script>
     <meta charset="UTF-8" />
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
     <meta name="description" content="A simple server monitor tool." />
