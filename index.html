@@ -15,14 +15,27 @@
           var r = e && e.reason;
           errs.push("Promise: " + String((r && (r.stack || r.message)) || r));
         });
-        setTimeout(function () {
+        function booted() {
           var root = document.getElementById("root");
-          if (!root || root.children.length) return;
+          return !!root && !document.getElementById("km-boot") && root.children.length > 0;
+        }
+        function show() {
+          if (booted() || document.getElementById("km-boot-error")) return;
           var box = document.createElement("pre");
+          box.id = "km-boot-error";
           box.style.cssText = "white-space:pre-wrap;word-break:break-all;margin:16px;padding:16px;border-radius:12px;background:#fff3f2;color:#b42318;font:12px/1.5 ui-monospace,Menlo,monospace";
-          box.textContent = "页面没有加载成功，请把这段信息截图发给管理员：\n\n" + navigator.userAgent + "\n\n" + (errs.length ? errs.join("\n\n") : "没有捕获到错误（脚本可能没有执行，例如被拦截或浏览器过旧）");
+          box.textContent = "页面没有加载成功，请把这段信息截图发给管理员：\n\n" + navigator.userAgent + "\n\n" + errs.join("\n\n");
           document.body.appendChild(box);
-        }, 8000);
+          var t = setInterval(function () {
+            if (booted()) { box.remove(); clearInterval(t); }
+          }, 500);
+        }
+        // 网络慢时脚本可能要十几秒才下载完：有错误才在 8 秒时提示；没有错误则等到 45 秒仍未启动再提示
+        setTimeout(function () { if (errs.length) show(); }, 8000);
+        setTimeout(function () {
+          if (!errs.length) errs.push("45 秒内脚本没有执行完（网络很慢、脚本被拦截或浏览器过旧）");
+          show();
+        }, 45000);
       })();
     </script>
     <meta charset="UTF-8" />
@@ -97,7 +110,7 @@
     <title>Komari Monitor</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="km-boot" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:500 13px -apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',sans-serif;color:#86868b"><div style="width:28px;height:28px;border-radius:50%;border:2.5px solid rgba(0,122,255,.18);border-top-color:#007aff;animation:km-boot-spin .8s linear infinite"></div>Komari 正在加载…<style>@keyframes km-boot-spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#km-boot div{animation-duration:2.4s}}</style></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
