@@ -1,8 +1,10 @@
 # Komari Liquid Glass · 部署
 
-**推荐方式：官方 Komari + Liquid Glass 主题。** 程序用官方发布的版本，跟着官方正常更新；界面是本仓库发布的主题包。
-本仓库的 GitHub Actions 每天检查官方前端（komari-web 默认分支）的更新，自动合并并发布新的主题 Release；
-合并冲突或构建失败时会在仓库开 Issue，不会发布坏版本。
+**推荐方式：Liquid Glass 版程序（前台 + 后台都是 Liquid Glass）。**
+程序 = 官方 Komari 最新 Release 的后端源码（未改动）+ 本仓库的界面，作为内置默认主题编译进去。
+本仓库的 GitHub Actions 每天检查两件事：官方后端有没有新 Release、官方前端（komari-web 默认分支）有没有新提交。
+任一有更新就自动合并、编译 amd64 / arm64 静态程序并推送到 [`dist` 分支](https://github.com/ergou212/komari-liquid-glass/tree/dist)；
+合并冲突或编译失败时会在仓库开 Issue，不会发布坏版本。
 
 ## 零、一条命令安装（推荐）
 
@@ -10,21 +12,19 @@
 bash <(curl -fsSL https://raw.githubusercontent.com/ergou212/komari-liquid-glass/main/scripts/komari.sh)
 ```
 
-- 下载官方 Komari 最新版、注册 systemd 服务并启动，同时把主题放到 `data/theme/liquid-glass`。
-- 浏览器完成安装向导后，输入 `komari` 打开菜单，选 **8 启用 Liquid Glass 主题**（或在后台“主题管理”里启用）。
-- 以后：菜单 **1** 同时更新官方程序和主题，**7** 只更新主题；也可以在官方后台“主题管理”点更新（主题的 url 指向本仓库，会拉取最新 Release）。
+- 从 `dist` 分支下载程序并校验 SHA256，注册 systemd 服务并启动。之后输入 `komari` 打开菜单。
+- 以后更新：菜单 **1**（或 `komari update`），已是最新时不会重复下载。
+- 以前在后台启用过第三方 `liquid-glass` 主题的，菜单 1 会自动把主题切回 `default`（内置界面），菜单 **7** 也可以手动切回。
+- 菜单 **8** 可随时换回官方原版程序，数据不受影响；再选 1 即可换回 Liquid Glass。
 
-说明：主题只负责前台页面（总览、服务器、详情、历史、告警）。按 Komari 后端的规定，`/admin` 与 `/terminal` 始终使用官方默认界面。
-
-## 手动安装主题
+## 只用主题（继续用官方程序）
 
 到 [Releases](https://github.com/ergou212/komari-liquid-glass/releases/latest) 下载 `komari-theme-liquid-glass.zip`，
-在官方后台“主题管理 → 上传”并启用。
+在官方后台“主题管理 → 上传”并启用。按 Komari 后端的规定，这种方式下 `/admin` 与 `/terminal` 仍是官方界面。
 
 ---
 
-以下是“把主题编译进程序”的旧方式，仅作参考。
-
+## 手动部署与从源码构建
 
 前端作为 Komari 的**默认主题**嵌入后端二进制，部署方式与官方完全一致。
 
@@ -84,14 +84,10 @@ CGO_ENABLED=1 go build -trimpath \
 - 关闭液态玻璃 WebGL 效果：登录后在右上角头像菜单关闭“液态玻璃光学效果”（保存在浏览器 localStorage `lg-glass=off`），或在系统中开启“减弱动态效果”。
 - 主题设置（管理后台 → 默认主题设置）中的所有原有选项继续生效。
 
-## 七、一键管理菜单（推荐）
+## 七、管理菜单
 
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/ergou212/komari-liquid-glass/main/scripts/komari.sh)
-```
-
-首次运行会自动下载二进制、校验 SHA256、注册 systemd 服务并启动，之后输入 `komari` 打开菜单：
-安装 / 更新、启动、停止、重启、状态、日志、配置域名 + HTTPS（Caddy，开启 gzip/zstd 压缩）、取消域名、改端口、
-重置管理员密码、关闭 2FA、强制允许密码登录、备份数据、更新菜单、卸载。
+`komari` 菜单：1 安装 / 更新 Liquid Glass 版、2–4 启动 / 停止 / 重启、5 状态、6 日志、7 切回内置界面（主题设为 default）、
+8 改用官方原版程序、9 配置域名 + HTTPS（Caddy，开启 gzip/zstd 压缩）、10 取消域名、11 改端口、
+12 重置管理员密码、13 关闭 2FA、14 强制允许密码登录、15 备份数据、16 更新菜单、17 卸载。
 也可以直接用 `komari update`、`komari restart`、`komari status`、`komari log`。
 已有手动配置的 `komari.service` 和 Caddy 反代时，菜单会自动识别安装目录、端口和域名，不会覆盖。

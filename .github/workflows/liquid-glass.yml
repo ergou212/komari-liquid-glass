@@ -1,11 +1,14 @@
 # Komari Liquid Glass：自动跟随官方更新并构建
 #
-# 本仓库是装在官方 Komari 上的主题（不替换官方程序）。
-# 每天检查官方前端 komari-monitor/komari-web 默认分支有没有新提交：
-#   - 有 → 把新改动以补丁方式合入本仓库 main（历史与官方不相连，所以用“上次同步的提交 → 最新提交”的 diff 做三方合并），
-#     合并冲突或构建失败时开一个 Issue，不会推送坏代码。
-# 有变化（或手动运行 / main 有新推送）时发布主题 Release，唯一附件 komari-theme-liquid-glass.zip。
-# 官方 Komari 后台“主题管理 → 更新”会自动拉取本仓库最新 Release 的第一个附件；komari 菜单也可以一键更新。
+# 每天检查两样东西：
+#   1. 官方前端 komari-monitor/komari-web 默认分支有没有新提交
+#      有 → 把新改动以补丁方式合入本仓库 main（三方合并），冲突或构建失败时开 Issue，不推送坏代码。
+#   2. 官方后端 komari-monitor/komari 有没有新 Release
+# 任一有变化（或手动运行 / main 有新推送）时：
+#   - 用“官方最新 Release 的后端源码 + 本仓库前端”编译完整程序（前台、后台都是 Liquid Glass），
+#     推送到 dist 分支：komari-linux-amd64 / komari-linux-arm64 / SHA256SUMS / VERSION；
+#     komari 菜单“安装/更新”从这里下载。
+#   - 同时发布主题 Release（komari-theme-liquid-glass.zip），给想继续用官方程序的人。
 name: Liquid Glass auto build
 
 on:
@@ -33,12 +36,15 @@ concurrency:
 
 env:
   UPSTREAM_WEB: komari-monitor/komari-web
+  UPSTREAM_API: komari-monitor/komari
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     outputs:
       build: ${{ steps.decide.outputs.build }}
+      backend_tag: ${{ steps.api.outputs.tag }}
+      backend_changed: ${{ steps.api.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,6 +69,18 @@ jobs:
           echo "new=$NEW" >> "$GITHUB_OUTPUT"
           if [ "$OLD" != "$NEW" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
           echo "frontend: $OLD -> $NEW"
+
+      - name: Check upstream backend release
+        id: api
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OLD=$(cat .github/upstream/komari.tag 2>/dev/null || echo none)
+          TAG=$(gh api "repos/${UPSTREAM_API}/releases/latest" --jq .tag_name)
+          test -n "$TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if [ "$OLD" != "$TAG" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+          echo "backend: $OLD -> $TAG"
 
       - name: Merge upstream frontend changes
         id: merge
@@ -127,7 +145,8 @@ jobs:
         id: decide
         run: |
           if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force }}" = "true" ] \
-             || [ "${{ steps.web.outputs.changed }}" = "true" ]; then
+             || [ "${{ steps.web.outputs.changed }}" = "true" ] \
+             || [ "${{ steps.api.outputs.changed }}" = "true" ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
           else
             echo "build=false" >> "$GITHUB_OUTPUT"
@@ -164,5 +183,94 @@ jobs:
           V="${{ steps.theme.outputs.version }}"
           gh release create "theme-$V" komari-theme-liquid-glass.zip \
             --title "Liquid Glass 主题 $V" \
-            --notes "装在官方 Komari 上使用：后台“主题管理”上传本 zip 并启用；以后在“主题管理”点更新即可自动拉取最新版。基于官方 komari-web $(cat .github/upstream/komari-web.sha)" \
+            --notes "装在官方 Komari 上使用：后台“主题管理”上传本 zip 并启用。想让后台也是 Liquid Glass，请用 dist 分支的完整程序（komari 菜单 1）。基于官方 komari-web $(cat .github/upstream/komari-web.sha)" \
             --latest
+
+      - name: Prepare official backend source
+        env:
+          TAG: ${{ needs.sync.outputs.backend_tag }}
+        run: |
+          set -euxo pipefail
+          git clone --depth=1 --branch "$TAG" "https://github.com/${UPSTREAM_API}.git" /tmp/komari
+          echo "api_sha=$(git -C /tmp/komari rev-parse HEAD)" >> "$GITHUB_ENV"
+          D=/tmp/komari/web/public/defaultTheme
+          mkdir -p "$D" && rm -rf "$D"/*
+          tar -cf /tmp/dist.tar -C dist .
+          zstd -19 -T0 -q -f /tmp/dist.tar -o "$D/dist.tar.zst"
+          cp komari-theme.json "$D/"
+          [ -f preview.png ] && cp preview.png "$D/" || true
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: /tmp/komari/go.mod
+          cache: false
+
+      - name: Install Zig (static musl builds, same as official)
+        run: |
+          set -euxo pipefail
+          curl -fsSL https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz -o /tmp/zig.tar.xz
+          mkdir -p /tmp/zig && tar -C /tmp/zig --strip-components=1 -Jxf /tmp/zig.tar.xz
+          echo /tmp/zig >> "$GITHUB_PATH"
+
+      - name: Compile komari
+        env:
+          TAG: ${{ needs.sync.outputs.backend_tag }}
+          CGO_ENABLED: 1
+          GOOS: linux
+          GIN_MODE: release
+        run: |
+          set -euxo pipefail
+          cd /tmp/komari && mkdir -p /tmp/out
+          LDFLAGS="-s -w -X github.com/komari-monitor/komari/utils.CurrentVersion=${TAG}-liquid-glass -X github.com/komari-monitor/komari/utils.VersionHash=${api_sha} -extldflags=-Wl,--strip-all"
+          for pair in amd64:x86_64-linux-musl arm64:aarch64-linux-musl; do
+            arch=${pair%%:*}; triple=${pair#*:}
+            GOARCH=$arch CC="zig cc -target $triple" go build -trimpath -ldflags="$LDFLAGS" -o "/tmp/out/komari-linux-$arch" .
+          done
+          /tmp/out/komari-linux-amd64 --help > /dev/null
+
+      - name: Push binaries to dist branch
+        env:
+          TAG: ${{ needs.sync.outputs.backend_tag }}
+        run: |
+          set -euxo pipefail
+          WEB=$(git rev-parse --short HEAD)
+          git clone --depth=1 --branch dist "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/distrepo
+          cd /tmp/distrepo
+          git rm -q --ignore-unmatch dist.tar.zst komari-theme.json
+          cp /tmp/out/komari-linux-amd64 /tmp/out/komari-linux-arm64 .
+          echo "${TAG}-liquid-glass ${WEB}" > VERSION
+          sha256sum komari-linux-amd64 komari-linux-arm64 > SHA256SUMS
+          cat > README.md <<MD
+          # Komari Liquid Glass 编译产物
+
+          - 版本：${TAG}-liquid-glass（官方后端 ${TAG} @ ${api_sha:0:7}，前端 ${WEB}）
+          - komari-linux-amd64 / komari-linux-arm64：官方后端源码未改动，只把内置界面换成 Liquid Glass（前台和后台）。
+          - 由 GitHub Actions 自动编译，官方发新版后第二天自动更新。用 komari 菜单 1 安装/更新。
+          MD
+          sed -i 's/^          //' README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "build: ${TAG}-liquid-glass (web ${WEB})" || { echo "no change"; exit 0; }
+          git push origin HEAD:dist
+
+      - name: Record backend version
+        if: needs.sync.outputs.backend_changed == 'true'
+        env:
+          TAG: ${{ needs.sync.outputs.backend_tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull -q --rebase origin main
+          echo "$TAG" > .github/upstream/komari.tag
+          git add .github/upstream/komari.tag
+          git commit -q -m "chore: built official komari $TAG"
+          git push origin HEAD:main
+
+      - name: Report backend build failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "自动编译失败：komari ${{ needs.sync.outputs.backend_tag }}" \
+            --body "日志：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
