@@ -19,15 +19,8 @@ import {
 import React from "react";
 import { Pencil, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import {
-  Badge,
-  Button,
-  Dialog,
-  Flex,
-  IconButton,
-  Switch,
-  TextField,
-} from "@radix-ui/themes";
+import { Badge, Button, Flex, IconButton, Switch, TextField } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { toast } from "sonner";
 import { Skeletonize, skeletonText } from "@/components/ui/skeleton";
 import Tips from "@/components/ui/tips";

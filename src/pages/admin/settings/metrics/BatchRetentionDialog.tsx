@@ -1,5 +1,6 @@
 import { Selector } from "@/components/Selector";
-import { Button, Dialog, Flex, Text, TextField } from "@radix-ui/themes";
+import { Button, Flex, Text, TextField } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { ListChecks, Save } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";

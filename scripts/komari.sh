@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Komari Liquid Glass 管理菜单
+# Komari + Liquid Glass 主题 管理菜单
+# 程序使用官方 Komari（komari-monitor/komari 最新 Release），界面使用 Liquid Glass 主题（本仓库最新 Release）。
 # 安装：bash <(curl -fsSL https://raw.githubusercontent.com/ergou212/komari-liquid-glass/main/scripts/komari.sh)
-# 之后输入 komari 打开菜单；也可直接 komari update / start / stop / restart / status / log
+# 之后输入 komari 打开菜单；也可直接 komari update / theme / start / stop / restart / status / log
 set -uo pipefail
 
 REPO="ergou212/komari-liquid-glass"
 RAW="https://raw.githubusercontent.com/${REPO}"
 SELF_URL="${RAW}/main/scripts/komari.sh"
-BIN_URL="${RAW}/dist/komari-linux-amd64"
-SUM_URL="${RAW}/dist/SHA256SUMS"
+OFFICIAL_URL="https://github.com/komari-monitor/komari/releases/latest/download"
+THEME_URL="${KOMARI_THEME_URL:-https://github.com/${REPO}/releases/latest/download/komari-theme-liquid-glass.zip}"
+THEME_SHORT="liquid-glass"
 CONF="/etc/komari-lg.conf"
 SERVICE="komari"
 UNIT="/etc/systemd/system/${SERVICE}.service"
@@ -71,29 +73,79 @@ install_self() {
   chmod +x "$MENU_BIN" 2>/dev/null
 }
 
+arch_suffix() {
+  case "$(uname -m)" in
+    x86_64|amd64) echo amd64 ;;
+    aarch64|arm64) echo arm64 ;;
+    *) return 1 ;;
+  esac
+}
+
 do_install() {
-  [ "$(uname -m)" = "x86_64" ] || { err "目前只提供 linux-amd64 版本，当前架构是 $(uname -m)"; return 1; }
+  local arch; arch=$(arch_suffix) || { err "不支持的架构：$(uname -m)"; return 1; }
   mkdir -p "$DIR"
   local tmp; tmp=$(mktemp -d)
-  echo "下载最新版本…"
-  curl -fL --progress-bar -o "$tmp/komari" "$BIN_URL" || { err "下载失败"; rm -rf "$tmp"; return 1; }
-  if curl -fsSL -o "$tmp/SHA256SUMS" "$SUM_URL"; then
-    local want got
-    want=$(awk '$2=="komari-linux-amd64"{print $1}' "$tmp/SHA256SUMS")
-    got=$(sha256sum "$tmp/komari" | awk '{print $1}')
-    [ "$want" = "$got" ] || { err "校验失败，已放弃更新"; rm -rf "$tmp"; return 1; }
-    ok "校验通过"
-  fi
-  if installed && cmp -s "$tmp/komari" "$BIN"; then ok "已经是最新版本"; rm -rf "$tmp"; return 0; fi
-  installed && cp "$BIN" "$BIN.bak" && ok "旧版本已备份为 $BIN.bak"
+  echo "下载官方 Komari 最新版…"
+  curl -fL --progress-bar -o "$tmp/komari" "$OFFICIAL_URL/komari-linux-$arch" || { err "下载失败"; rm -rf "$tmp"; return 1; }
+  chmod +x "$tmp/komari"
+  "$tmp/komari" --help >/dev/null 2>&1 || { err "下载的文件无法运行，已放弃"; rm -rf "$tmp"; return 1; }
   local was_running=0; running && was_running=1
-  [ $was_running -eq 1 ] && systemctl stop "$SERVICE"
-  install -m 755 "$tmp/komari" "$BIN"; rm -rf "$tmp"
+  if installed && cmp -s "$tmp/komari" "$BIN"; then
+    ok "程序已经是最新版本"
+  else
+    installed && cp "$BIN" "$BIN.bak" && ok "旧程序已备份为 $BIN.bak"
+    [ $was_running -eq 1 ] && systemctl stop "$SERVICE"
+    install -m 755 "$tmp/komari" "$BIN"
+    ok "程序已更新：$("$BIN" --help 2>&1 | sed -n 's/.*Komari Monitor \([^ ]*\).*/\1/p' | head -1)"
+  fi
+  rm -rf "$tmp"
   [ -f "$UNIT" ] || write_unit
   save_conf
-  systemctl enable "$SERVICE" >/dev/null 2>&1; systemctl start "$SERVICE"
-  if [ $was_running -eq 1 ]; then ok "已更新并重启"; else ok "Komari 已启动"; fi
+  do_theme quiet
+  systemctl enable "$SERVICE" >/dev/null 2>&1; systemctl restart "$SERVICE"
+  if [ $was_running -eq 1 ]; then ok "已重启"; else ok "Komari 已启动"; fi
   show_url
+}
+
+extract_zip() { # zip 目标目录
+  if command -v unzip >/dev/null 2>&1; then unzip -qo "$1" -d "$2"
+  elif command -v python3 >/dev/null 2>&1; then python3 -m zipfile -e "$1" "$2"
+  else apt-get install -y -qq unzip >/dev/null 2>&1 && unzip -qo "$1" -d "$2"; fi
+}
+
+# 下载 / 更新 Liquid Glass 主题文件到 data/theme/liquid-glass
+do_theme() {
+  local tmp; tmp=$(mktemp -d)
+  [ "${1:-}" = "quiet" ] || echo "下载 Liquid Glass 主题最新版…"
+  if ! curl -fsSL -o "$tmp/theme.zip" "$THEME_URL"; then err "主题下载失败"; rm -rf "$tmp"; return 1; fi
+  mkdir -p "$tmp/x" && extract_zip "$tmp/theme.zip" "$tmp/x" || { err "解压失败"; rm -rf "$tmp"; return 1; }
+  [ -f "$tmp/x/komari-theme.json" ] && [ -f "$tmp/x/dist/index.html" ] || { err "主题包不完整"; rm -rf "$tmp"; return 1; }
+  local dest="$DIR/data/theme/$THEME_SHORT"
+  mkdir -p "$DIR/data/theme"
+  rm -rf "$dest.new" && mv "$tmp/x" "$dest.new" && rm -rf "$dest" && mv "$dest.new" "$dest"
+  rm -rf "$tmp"
+  local v; v=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$dest/komari-theme.json" | head -1)
+  ok "Liquid Glass 主题已就位（版本 $v）"
+  local cur; cur=$(current_theme)
+  if [ "$cur" != "$THEME_SHORT" ] && [ "$cur" != "未初始化" ]; then
+    warn "主题还没启用：选 8 启用，或在后台“主题管理”里启用"
+  fi
+}
+
+ensure_sqlite() { command -v sqlite3 >/dev/null 2>&1 || apt-get install -y -qq sqlite3 >/dev/null 2>&1; command -v sqlite3 >/dev/null 2>&1; }
+current_theme() {
+  [ -f "$DB" ] || { echo "未初始化"; return; }
+  ensure_sqlite || { echo "?"; return; }
+  sqlite3 "$DB" "select value from configs where key='theme'" 2>/dev/null | tr -d '"'
+}
+set_theme() { # short
+  [ -f "$DB" ] || { err "还没有完成安装向导（先在浏览器里完成初始化）"; return 1; }
+  ensure_sqlite || { err "需要 sqlite3，请在后台“主题管理”里手动切换"; return 1; }
+  [ "$1" = "default" ] || [ -f "$DIR/data/theme/$1/komari-theme.json" ] || do_theme || return 1
+  local was=0; running && was=1 && systemctl stop "$SERVICE"
+  sqlite3 "$DB" "INSERT INTO configs(key,value) VALUES('theme','\"$1\"') ON CONFLICT(key) DO UPDATE SET value=excluded.value"
+  [ $was -eq 1 ] && systemctl start "$SERVICE"
+  ok "当前主题：$1（浏览器里刷新即可）"
 }
 
 show_url() {
@@ -110,6 +162,7 @@ do_status() {
   echo "安装目录：$DIR"
   echo "监听地址：$(listen_addr)"
   echo "数据库：  $DB"
+  echo "当前主题：$(current_theme)"
   show_url
   echo; systemctl status "$SERVICE" --no-pager -n 5 2>/dev/null | sed -n '1,12p'
 }
@@ -190,24 +243,28 @@ menu() {
     echo -e " 状态：$st    目录：$DIR"
     [ -n "$DOMAIN" ] && echo -e " 域名：https://$DOMAIN"
     echo -e "${B}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${N}"
-    echo "  1. 安装 / 更新 Komari"
+    echo "  1. 安装 / 更新（官方程序 + Liquid Glass 主题）"
     echo "  2. 启动"
     echo "  3. 停止"
     echo "  4. 重启"
     echo "  5. 查看状态与访问地址"
     echo "  6. 查看实时日志（Ctrl+C 退出）"
     echo " ────────────────"
-    echo "  7. 配置域名 + HTTPS（Caddy，开启压缩）"
-    echo "  8. 取消域名，改回 IP:端口 访问"
-    echo "  9. 修改端口"
+    echo "  7. 只更新 Liquid Glass 主题"
+    echo "  8. 启用 Liquid Glass 主题"
+    echo "  9. 切回官方默认主题"
     echo " ────────────────"
-    echo " 10. 重置管理员密码"
-    echo " 11. 关闭两步验证（2FA）"
-    echo " 12. 强制允许密码登录"
-    echo " 13. 备份数据"
+    echo " 10. 配置域名 + HTTPS（Caddy，开启压缩）"
+    echo " 11. 取消域名，改回 IP:端口 访问"
+    echo " 12. 修改端口"
     echo " ────────────────"
-    echo " 14. 更新本菜单"
-    echo " 15. 卸载"
+    echo " 13. 重置管理员密码"
+    echo " 14. 关闭两步验证（2FA）"
+    echo " 15. 强制允许密码登录"
+    echo " 16. 备份数据"
+    echo " ────────────────"
+    echo " 17. 更新本菜单"
+    echo " 18. 卸载"
     echo "  0. 退出"
     echo
     read -rp "请输入序号：" n
@@ -219,15 +276,18 @@ menu() {
       4) systemctl restart "$SERVICE" && ok "已重启" ;;
       5) do_status ;;
       6) journalctl -u "$SERVICE" -f -n 100 ;;
-      7) do_domain ;;
-      8) do_remove_domain ;;
-      9) do_port ;;
-      10) do_passwd ;;
-      11) with_stopped "$BIN" disable-2fa -d "$DB" && ok "两步验证已关闭" ;;
-      12) with_stopped "$BIN" permit-login -d "$DB" && ok "已允许密码登录" ;;
-      13) do_backup ;;
-      14) install_self force && ok "菜单已更新，重新输入 komari 打开"; exit 0 ;;
-      15) do_uninstall ;;
+      7) do_theme ;;
+      8) set_theme "$THEME_SHORT" ;;
+      9) set_theme default ;;
+      10) do_domain ;;
+      11) do_remove_domain ;;
+      12) do_port ;;
+      13) do_passwd ;;
+      14) with_stopped "$BIN" disable-2fa -d "$DB" && ok "两步验证已关闭" ;;
+      15) with_stopped "$BIN" permit-login -d "$DB" && ok "已允许密码登录" ;;
+      16) do_backup ;;
+      17) install_self force && ok "菜单已更新，重新输入 komari 打开"; exit 0 ;;
+      18) do_uninstall ;;
       0|q) exit 0 ;;
       *) warn "无效序号" ;;
     esac
@@ -238,11 +298,12 @@ menu() {
 install_self
 case "${1:-}" in
   install|update) do_install ;;
+  theme)   do_theme ;;
   start)   systemctl start "$SERVICE" ;;
   stop)    systemctl stop "$SERVICE" ;;
   restart) systemctl restart "$SERVICE" ;;
   status)  do_status ;;
   log|logs) journalctl -u "$SERVICE" -f -n 100 ;;
-  "") installed || { echo "首次运行：开始安装 Komari"; do_install; pause; }; menu ;;
-  *) echo "用法：komari [install|update|start|stop|restart|status|log]"; exit 1 ;;
+  "") installed || { echo "首次运行：开始安装 Komari"; do_install; echo; warn "在浏览器里完成安装向导后，回到菜单选 8 启用 Liquid Glass 主题"; pause; }; menu ;;
+  *) echo "用法：komari [install|update|theme|start|stop|restart|status|log]"; exit 1 ;;
 esac

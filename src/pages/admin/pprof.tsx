@@ -1,12 +1,6 @@
 import { Skeletonize } from "@/components/ui/skeleton";
-import {
-  Button,
-  Callout,
-  Dialog,
-  Flex,
-  SegmentedControl,
-  Text,
-} from "@radix-ui/themes";
+import { Button, Callout, Flex, SegmentedControl, Text } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { AlertTriangle, Download, Info, RefreshCw } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Search, Server, CornerDownLeft, LayoutGrid, History, Bell, Settings2, SquareTerminal } from "lucide-react";
+import { Search, Server, CornerDownLeft, LayoutGrid, History, Bell, Settings2, SquareTerminal, X } from "lucide-react";
 import { useNodeList } from "@/contexts/NodeListContext";
 import { useLiveDataMeta } from "@/contexts/LiveDataContext";
 import menuConfig from "@/config/menuConfig.json";
@@ -218,7 +218,12 @@ export function GlassCommandBar({
               role="combobox"
               aria-expanded
             />
-            <kbd className="lg-kbd">esc</kbd>
+            <Dialog.Close asChild>
+              <button type="button" className="lg-cmd-close" aria-label={t("common.close", "关闭")}>
+                <kbd className="lg-kbd lg-cmd-close-kbd">esc</kbd>
+                <X size={16} className="lg-cmd-close-x" />
+              </button>
+            </Dialog.Close>
           </SpecularFrame>
           <div ref={listRef} id="lg-cmd-list" role="listbox" className="lg-cmd-list">
             {results.length === 0 && <div className="lg-cmd-empty">{t("lg.cmd.empty", "没有匹配的结果")}</div>}

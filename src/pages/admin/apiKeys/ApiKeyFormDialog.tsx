@@ -1,19 +1,8 @@
 import React from "react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import {
-  Badge,
-  Button,
-  Callout,
-  Card,
-  Checkbox,
-  Dialog,
-  Flex,
-  Select,
-  Text,
-  TextArea,
-  TextField,
-} from "@radix-ui/themes";
+import { Badge, Button, Callout, Card, Checkbox, Flex, Select, Text, TextArea, TextField } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { AlertTriangle, ShieldAlert } from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import { InlineTwoFactorField } from "@/components/auth/TwoFactorStepUp";

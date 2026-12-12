@@ -1,19 +1,8 @@
 import React from "react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import {
-  Badge,
-  Button,
-  Card,
-  Dialog,
-  DropdownMenu,
-  Flex,
-  IconButton,
-  SegmentedControl,
-  Switch,
-  Text,
-  TextField,
-} from "@radix-ui/themes";
+import { Badge, Button, Card, DropdownMenu, Flex, IconButton, SegmentedControl, Switch, Text, TextField } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import {
   KeyRound,
   MoreHorizontal,

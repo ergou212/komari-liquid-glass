@@ -1,0 +1,168 @@
+# Komari Liquid Glass：自动跟随官方更新并构建
+#
+# 本仓库是装在官方 Komari 上的主题（不替换官方程序）。
+# 每天检查官方前端 komari-monitor/komari-web 默认分支有没有新提交：
+#   - 有 → 把新改动以补丁方式合入本仓库 main（历史与官方不相连，所以用“上次同步的提交 → 最新提交”的 diff 做三方合并），
+#     合并冲突或构建失败时开一个 Issue，不会推送坏代码。
+# 有变化（或手动运行 / main 有新推送）时发布主题 Release，唯一附件 komari-theme-liquid-glass.zip。
+# 官方 Komari 后台“主题管理 → 更新”会自动拉取本仓库最新 Release 的第一个附件；komari 菜单也可以一键更新。
+name: Liquid Glass auto build
+
+on:
+  schedule:
+    - cron: "23 19 * * *" # 每天北京时间 03:23
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "即使没有更新也重新构建"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths-ignore:
+      - ".github/upstream/**"
+      - "**.md"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: liquid-glass-build
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_WEB: komari-monitor/komari-web
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.decide.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check upstream frontend
+        id: web
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OLD=$(cat .github/upstream/komari-web.sha)
+          # 跟随官方仓库的默认分支（目前是 radix；main 是 2025 年的旧分支）
+          BRANCH=$(gh api "repos/${UPSTREAM_WEB}" --jq .default_branch)
+          NEW=$(git ls-remote "https://github.com/${UPSTREAM_WEB}" "refs/heads/${BRANCH}" | cut -f1)
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "old=$OLD" >> "$GITHUB_OUTPUT"
+          echo "new=$NEW" >> "$GITHUB_OUTPUT"
+          if [ "$OLD" != "$NEW" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+          echo "frontend: $OLD -> $NEW"
+
+      - name: Merge upstream frontend changes
+        id: merge
+        if: steps.web.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream "https://github.com/${UPSTREAM_WEB}.git"
+          git fetch --no-tags upstream "${{ steps.web.outputs.branch }}"
+          git diff --binary "${{ steps.web.outputs.old }}" "${{ steps.web.outputs.new }}" -- . ':(exclude).github' > /tmp/upstream.patch
+          if [ ! -s /tmp/upstream.patch ]; then echo "only .github changed upstream"; fi
+          if [ -s /tmp/upstream.patch ] && ! git apply --3way --index /tmp/upstream.patch 2> /tmp/apply.log; then
+            echo "conflict=true" >> "$GITHUB_OUTPUT"
+            git diff --name-only --diff-filter=U > /tmp/conflicts.txt || true
+            exit 0
+          fi
+          echo "${{ steps.web.outputs.new }}" > .github/upstream/komari-web.sha
+          git add .github/upstream/komari-web.sha
+          echo "conflict=false" >> "$GITHUB_OUTPUT"
+
+      - name: Report merge conflict
+        if: steps.merge.outputs.conflict == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "官方前端更新（${{ steps.web.outputs.old }} → ${{ steps.web.outputs.new }}）与 Liquid Glass 改动冲突，未自动合并。"
+            echo
+            echo "冲突文件："
+            echo '```'
+            cat /tmp/conflicts.txt /tmp/apply.log 2>/dev/null | head -80
+            echo '```'
+            echo
+            echo "对比：https://github.com/${UPSTREAM_WEB}/compare/${{ steps.web.outputs.old }}...${{ steps.web.outputs.new }}"
+          } > /tmp/issue.md
+          gh issue create --title "自动同步冲突：komari-web ${{ steps.web.outputs.branch }}@${{ steps.web.outputs.new }}" --body-file /tmp/issue.md || true
+          exit 1
+
+      - name: Verify build
+        if: steps.web.outputs.changed == 'true'
+        run: npm ci && npm run build
+
+      - name: Report build failure
+        if: failure() && steps.merge.outputs.conflict == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "自动同步后构建失败：komari-web ${{ steps.web.outputs.new }}" \
+            --body "合并官方前端 ${{ steps.web.outputs.new }} 后 npm run build 失败，未推送。日志：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+
+      - name: Commit sync
+        if: steps.web.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git reset -q dist node_modules 2>/dev/null || true
+          git commit -m "chore: sync upstream komari-web ${{ steps.web.outputs.new }}" || echo "nothing to commit"
+          git push origin HEAD:main
+
+      - name: Decide
+        id: decide
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force }}" = "true" ] \
+             || [ "${{ steps.web.outputs.changed }}" = "true" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: sync
+    if: needs.sync.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build frontend
+        run: npm ci && npm run build
+
+      - name: Package theme
+        id: theme
+        run: |
+          VERSION="$(date -u +%Y.%m.%d)-$(git rev-parse --short HEAD)"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          node scripts/build-theme.mjs "$VERSION" komari-theme-liquid-glass.zip
+
+      - name: Publish theme release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.theme.outputs.version }}"
+          gh release create "theme-$V" komari-theme-liquid-glass.zip \
+            --title "Liquid Glass 主题 $V" \
+            --notes "装在官方 Komari 上使用：后台“主题管理”上传本 zip 并启用；以后在“主题管理”点更新即可自动拉取最新版。基于官方 komari-web $(cat .github/upstream/komari-web.sha)" \
+            --latest

@@ -1,17 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Badge,
-  Button,
-  Callout,
-  Checkbox,
-  Dialog,
-  Flex,
-  Heading,
-  IconButton,
-  Select,
-  Text,
-  TextField,
-} from "@radix-ui/themes";
+import { Badge, Button, Callout, Checkbox, Flex, Heading, IconButton, Select, Text, TextField } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { AlertTriangle, ArrowUpDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

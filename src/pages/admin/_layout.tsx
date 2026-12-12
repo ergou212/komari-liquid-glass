@@ -4,7 +4,8 @@ import AdminPanelBar from "../../components/admin/AdminPanelBar";
 import { AdminNavigationProvider } from "@/contexts/AdminNavigationContext";
 import { AccountProvider } from "@/contexts/AccountContext";
 import { updateSettingsWithToast, useSettings } from "@/lib/api";
-import { Button, Dialog, Flex } from "@radix-ui/themes";
+import { Button, Flex } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import NotificationUpgradeNotice from "@/components/admin/NotificationUpgradeNotice";
 import { useEffect, useState } from "react";
 import { normalizeLanguage, readStoredLanguage } from "@/utils/language";
@@ -46,7 +47,7 @@ const AdminLayout = () => {
     <>
       <Dialog.Root open={open}>
         {/* 原先 Dialog.Content 里又套了一层 Dialog.Content（两层面板/遮罩），合并为一层 */}
-        <Dialog.Content className="km-admin-eula-dialog">
+        <Dialog.Content className="km-admin-eula-dialog" hideClose>
           <Dialog.Title>{t("eula.title")}</Dialog.Title>
           <div className="km-admin-eula-content">
             <div className="max-h-[70vh] overflow-y-auto">

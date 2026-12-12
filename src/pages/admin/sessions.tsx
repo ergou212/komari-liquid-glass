@@ -9,7 +9,8 @@ import {
   TableCell,
 } from "@/components/ui/table";
 import { useTranslation } from "react-i18next";
-import { Dialog, Flex, Button } from "@radix-ui/themes";
+import { Flex, Button } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { UserAgentHelper } from "@/utils/UserAgentHelper";
 import { Skeletonize, skeletonText } from "@/components/ui/skeleton";
 import { AutoHeight } from "@/components/motion";

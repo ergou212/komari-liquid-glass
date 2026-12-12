@@ -1,6 +1,7 @@
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import { Badge, Button, Dialog, Flex } from "@radix-ui/themes";
+import { Badge, Button, Flex } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { Github, Globe, User } from "lucide-react";
 import { useAccount } from "./accountData";
 import { TogglePop } from "@/components/motion";

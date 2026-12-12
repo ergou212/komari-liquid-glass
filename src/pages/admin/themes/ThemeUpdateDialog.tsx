@@ -1,4 +1,5 @@
-import { Box, Button, Dialog, Flex, Text } from "@radix-ui/themes";
+import { Box, Button, Flex, Text } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { RefreshCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { Theme } from "./types";

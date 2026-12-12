@@ -3,17 +3,8 @@ import { placeholderCard } from "@/components/ui/placeholderCard";
 import { useAdminNavigation } from "@/contexts/AdminNavigationContext";
 import { usePublicInfo } from "@/contexts/PublicInfoContext";
 import { resolveI18nText, type I18nText } from "@/utils/i18nText";
-import {
-  Badge,
-  Box,
-  Button,
-  Card,
-  Dialog,
-  Flex,
-  Grid,
-  IconButton,
-  Text,
-} from "@radix-ui/themes";
+import { Badge, Box, Button, Card, Flex, Grid, IconButton, Text } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import {
   Download,
   ExternalLink,

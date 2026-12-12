@@ -1,7 +1,8 @@
 import React from "react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import { Badge, Button, Callout, Dialog, Flex, Text } from "@radix-ui/themes";
+import { Badge, Button, Callout, Flex, Text } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle } from "lucide-react";
 import OtpCodeInput from "@/components/auth/OtpCodeInput";

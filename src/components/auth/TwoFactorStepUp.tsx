@@ -1,7 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { AlertCircle, Lock, ShieldCheck } from "lucide-react";
-import { Button, Callout, Dialog, Flex, Text, Tooltip } from "@radix-ui/themes";
+import { Button, Callout, Flex, Text, Tooltip } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { AnimatePresence, motion } from "motion/react";
 import OtpCodeInput from "@/components/auth/OtpCodeInput";
 import {

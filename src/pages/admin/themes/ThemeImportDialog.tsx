@@ -1,4 +1,5 @@
-import { Box, Button, Callout, Card, Dialog, Flex, Separator, Text, TextField } from "@radix-ui/themes";
+import { Box, Button, Callout, Card, Flex, Separator, Text, TextField } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { AlertTriangle, Loader2, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AutoHeight } from "@/components/motion";

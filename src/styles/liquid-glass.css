@@ -380,3 +380,31 @@
     --lg-glass-saturate: 160%;
   }
 }
+
+/* 弹窗右上角关闭按钮（themed-dialog） */
+.rt-DialogContent {
+  position: relative;
+}
+.lg-dialog-close.rt-IconButton {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  background: var(--lg-fill-2);
+  color: var(--lg-text-2);
+  transition: background var(--lg-dur-fast), transform var(--lg-dur-fast) var(--lg-ease-spring);
+}
+.lg-dialog-close.rt-IconButton:hover {
+  background: var(--lg-fill);
+  color: var(--lg-text-1);
+}
+.lg-dialog-close.rt-IconButton:active {
+  transform: scale(0.9);
+}
+/* 标题让出右上角，避免长标题压在关闭按钮下面 */
+.rt-DialogContent:has(> .lg-dialog-close) > .rt-DialogTitle,
+.rt-DialogContent:has(> .lg-dialog-close) > :first-child .rt-DialogTitle {
+  padding-right: 36px;
+}

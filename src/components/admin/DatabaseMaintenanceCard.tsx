@@ -1,7 +1,8 @@
 import { Skeletonize, skeletonText } from "@/components/ui/skeleton";
 import { AutoHeight, Collapse } from "@/components/motion";
 import { formatBytes } from "@/utils/unitHelper";
-import { Button, Dialog, Flex, Text } from "@radix-ui/themes";
+import { Button, Flex, Text } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { DatabaseZap, RefreshCw } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";

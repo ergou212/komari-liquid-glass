@@ -5,15 +5,8 @@ import { useNodeDetails } from "@/contexts/NodeDetailsContext";
 import { usePingTask } from "@/contexts/PingTaskContext";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import {
-  Button,
-  Checkbox,
-  Dialog,
-  Flex,
-  IconButton,
-  Select,
-  TextField,
-} from "@radix-ui/themes";
+import { Button, Checkbox, Flex, IconButton, Select, TextField } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { MenuIcon, MoreHorizontal, Pencil, Trash } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";

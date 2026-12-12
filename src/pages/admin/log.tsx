@@ -1,17 +1,6 @@
 import React from "react";
-import {
-  Badge,
-  Button,
-  Callout,
-  DataList,
-  Dialog,
-  Flex,
-  IconButton,
-  Select,
-  Text,
-  TextField,
-  Tooltip,
-} from "@radix-ui/themes";
+import { Badge, Button, Callout, DataList, Flex, IconButton, Select, Text, TextField, Tooltip } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import {
   AlertTriangle,
   ChevronLeft,

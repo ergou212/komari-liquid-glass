@@ -53,19 +53,8 @@ import {
 import { useKmReducedMotion } from "@/components/motion/MotionProvider";
 import { PresenceBox } from "@/components/motion";
 import { Skeletonize } from "@/components/ui/skeleton";
-import {
-  Badge,
-  Button,
-  Card,
-  Checkbox,
-  Dialog,
-  DropdownMenu,
-  Flex,
-  IconButton,
-  Popover,
-  Text,
-  Tooltip,
-} from "@radix-ui/themes";
+import { Badge, Button, Card, Checkbox, DropdownMenu, Flex, IconButton, Popover, Text, Tooltip } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import {
   Activity,
   ArrowDown,

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Info } from "lucide-react";
-import { Popover, Dialog, Box } from "@radix-ui/themes";
+import { Popover, Box } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 interface TipsProps {

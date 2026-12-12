@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNodeDetails, type NodeDetail } from "@/contexts/NodeDetailsContext";
-import { Flex, TextField, Button, Dialog, IconButton, TextArea } from "@radix-ui/themes";
+import { Flex, TextField, Button, IconButton, TextArea } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { Pencil } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

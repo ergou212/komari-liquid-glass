@@ -1,4 +1,30 @@
-# Komari Liquid Glass · 构建与部署
+# Komari Liquid Glass · 部署
+
+**推荐方式：官方 Komari + Liquid Glass 主题。** 程序用官方发布的版本，跟着官方正常更新；界面是本仓库发布的主题包。
+本仓库的 GitHub Actions 每天检查官方前端（komari-web 默认分支）的更新，自动合并并发布新的主题 Release；
+合并冲突或构建失败时会在仓库开 Issue，不会发布坏版本。
+
+## 零、一条命令安装（推荐）
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/ergou212/komari-liquid-glass/main/scripts/komari.sh)
+```
+
+- 下载官方 Komari 最新版、注册 systemd 服务并启动，同时把主题放到 `data/theme/liquid-glass`。
+- 浏览器完成安装向导后，输入 `komari` 打开菜单，选 **8 启用 Liquid Glass 主题**（或在后台“主题管理”里启用）。
+- 以后：菜单 **1** 同时更新官方程序和主题，**7** 只更新主题；也可以在官方后台“主题管理”点更新（主题的 url 指向本仓库，会拉取最新 Release）。
+
+说明：主题只负责前台页面（总览、服务器、详情、历史、告警）。按 Komari 后端的规定，`/admin` 与 `/terminal` 始终使用官方默认界面。
+
+## 手动安装主题
+
+到 [Releases](https://github.com/ergou212/komari-liquid-glass/releases/latest) 下载 `komari-theme-liquid-glass.zip`，
+在官方后台“主题管理 → 上传”并启用。
+
+---
+
+以下是“把主题编译进程序”的旧方式，仅作参考。
+
 
 前端作为 Komari 的**默认主题**嵌入后端二进制，部署方式与官方完全一致。
 

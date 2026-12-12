@@ -1,17 +1,8 @@
 import React from "react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import {
-  Badge,
-  Button,
-  Callout,
-  Card,
-  Dialog,
-  Flex,
-  SegmentedControl,
-  Text,
-  TextField,
-} from "@radix-ui/themes";
+import { Badge, Button, Callout, Card, Flex, SegmentedControl, Text, TextField } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { AlertTriangle, RefreshCw, ShieldCheck, ShieldOff } from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import OtpCodeInput from "@/components/auth/OtpCodeInput";

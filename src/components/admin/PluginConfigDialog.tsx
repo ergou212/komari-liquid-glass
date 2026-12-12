@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Button, Callout, Dialog, Flex } from "@radix-ui/themes";
+import { Button, Callout, Flex } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import ConfigFormTabs from "./ConfigFormTabs";

@@ -1,4 +1,5 @@
-import { Box, Button, Dialog, Flex, Text } from "@radix-ui/themes";
+import { Box, Button, Flex, Text } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { Image as ImageIcon, RefreshCw, SquareArrowOutUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { I18nText } from "@/utils/i18nText";

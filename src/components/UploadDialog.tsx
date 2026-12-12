@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
-import { Dialog, Box, Flex, Button, Text, Card } from "@radix-ui/themes";
+import { Box, Flex, Button, Text, Card } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { AnimatePresence, motion } from "motion/react";
 import { Upload as UploadIcon } from "lucide-react";
 import { AnimatedNumber } from "@/components/motion";

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Button, Dialog, Flex, Text } from "@radix-ui/themes";
+import { Button, Flex, Text } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import {
   SettingCardButton,
   SettingCardCollapse,

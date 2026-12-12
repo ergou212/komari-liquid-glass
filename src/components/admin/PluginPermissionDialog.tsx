@@ -1,4 +1,5 @@
-import { Badge, Button, Dialog, Flex, Text } from "@radix-ui/themes";
+import { Badge, Button, Flex, Text } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { MOTION_TRANSITION } from "@/lib/motion";

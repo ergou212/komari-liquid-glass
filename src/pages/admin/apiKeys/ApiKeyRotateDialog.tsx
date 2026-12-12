@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Callout, Dialog, Flex, Text } from "@radix-ui/themes";
+import { Button, Callout, Flex, Text } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { AlertTriangle } from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import { InlineTwoFactorField } from "@/components/auth/TwoFactorStepUp";

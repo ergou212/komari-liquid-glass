@@ -1,4 +1,4 @@
-import { Dialog } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { useTranslation } from "react-i18next";
 import { AutoHeight } from "@/components/motion";
 import { Skeletonize, skeletonText } from "@/components/ui/skeleton";

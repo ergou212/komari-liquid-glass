@@ -1,5 +1,6 @@
 import type { NodeDetail } from "@/contexts/NodeDetailsContext";
-import { Flex, Dialog, IconButton, TextArea, SegmentedControl } from "@radix-ui/themes";
+import { Flex, IconButton, TextArea, SegmentedControl } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { Download } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CopyButton } from "@/components/motion";

@@ -8,16 +8,8 @@ import {
   usePingTask,
   type PingTask,
 } from "@/contexts/PingTaskContext";
-import {
-  Box,
-  Button,
-  Checkbox,
-  Dialog,
-  Flex,
-  Select,
-  Tabs,
-  TextField,
-} from "@radix-ui/themes";
+import { Box, Button, Checkbox, Flex, Select, Tabs, TextField } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

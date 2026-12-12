@@ -335,3 +335,44 @@
   color: var(--lg-text-2);
   font-size: 14px;
 }
+
+/* 命令面板关闭按钮：桌面显示 esc 键帽，触屏显示 × */
+.lg-cmd-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  margin-right: -4px;
+  border-radius: var(--lg-radius-control);
+  color: var(--lg-text-2);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--lg-dur-fast), transform var(--lg-dur-fast) var(--lg-ease-spring);
+}
+.lg-cmd-close:hover {
+  background: var(--lg-fill-2);
+}
+.lg-cmd-close:active {
+  transform: scale(0.92);
+}
+.lg-cmd-close:focus-visible {
+  outline: 2px solid var(--lg-blue);
+  outline-offset: 1px;
+}
+.lg-cmd-close-x {
+  display: none;
+}
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .lg-cmd-close-kbd {
+    display: none;
+  }
+  .lg-cmd-close-x {
+    display: block;
+  }
+  .lg-cmd-close {
+    background: var(--lg-fill-2);
+    border-radius: 999px;
+  }
+}

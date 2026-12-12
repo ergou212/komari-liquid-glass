@@ -1,5 +1,6 @@
 import Loading from "@/components/loading";
-import { Badge, Button, Dialog, Flex, SegmentedControl, Text } from "@radix-ui/themes";
+import { Badge, Button, Flex, SegmentedControl, Text } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { ArrowLeft, LogIn, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence } from "motion/react";

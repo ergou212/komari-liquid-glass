@@ -1,6 +1,7 @@
 import React from "react";
 import { useNodeDetails, type NodeDetail } from "@/contexts/NodeDetailsContext";
-import { Flex, Button, Dialog, IconButton } from "@radix-ui/themes";
+import { Flex, Button, IconButton } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { Trash2Icon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

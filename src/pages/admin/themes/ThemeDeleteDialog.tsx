@@ -1,4 +1,5 @@
-import { Button, Dialog, Flex } from "@radix-ui/themes";
+import { Button, Flex } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { useTranslation } from "react-i18next";
 import type { I18nText } from "@/utils/i18nText";
 import type { Theme } from "./types";

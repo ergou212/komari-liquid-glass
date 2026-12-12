@@ -1,4 +1,5 @@
-import { Box, Button, Dialog, Flex, IconButton, Separator, Switch, Text, TextField } from "@radix-ui/themes";
+import { Box, Button, Flex, IconButton, Separator, Switch, Text, TextField } from "@radix-ui/themes";
+import { Dialog } from "@/components/ui/themed-dialog";
 import { Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "motion/react";
