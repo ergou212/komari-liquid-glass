@@ -1,0 +1,61 @@
+/*
+ * 动效令牌与关键帧
+ * - 只动 transform / opacity
+ * - prefers-reduced-motion：关闭循环动画、缩短过渡
+ */
+
+@keyframes lg-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes lg-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lg-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.lg-enter {
+  animation: lg-fade-up var(--lg-dur-slow) var(--lg-ease-out) both;
+}
+
+/* 数值变化时的轻微高亮（不改变布局） */
+.lg-value-flash {
+  transition: color 600ms var(--lg-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lg-dur-fast: 1ms;
+    --lg-dur-base: 1ms;
+    --lg-dur-slow: 1ms;
+  }
+  .lg-dot[data-pulse="true"]::after,
+  .lg-enter {
+    animation: none !important;
+  }
+  .lg-meter > span {
+    transition: none;
+  }
+}

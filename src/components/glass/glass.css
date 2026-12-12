@@ -1,0 +1,337 @@
+/* Liquid Glass 组件样式（WebGL 与 CSS 降级两套） */
+
+/* ── Segmented ── */
+.lg-seg-btn {
+  color: var(--lg-text-2);
+  font-family: var(--lg-font-sans);
+  font-weight: 500;
+  line-height: 1;
+  transition: color var(--lg-dur-base) var(--lg-ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+.lg-seg-btn[aria-selected="true"] {
+  color: var(--lg-text-1);
+  font-weight: 600;
+}
+.lg-seg-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--lg-blue);
+}
+/* WebGL 模式：文字由 Canvas 绘制并被镜片折射，DOM 文字仅供无障碍与点击 */
+.lg-seg-btn-canvas,
+.lg-seg-btn-canvas[aria-selected="true"] {
+  color: transparent;
+}
+.lg-seg-track {
+  background: var(--lg-fill);
+}
+.lg-seg-thumb {
+  background: var(--lg-content);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04), inset 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 420ms var(--lg-ease-spring),
+    width 420ms var(--lg-ease-spring);
+}
+.dark .lg-seg-thumb {
+  background: #636366;
+}
+
+/* ── Toggle ── */
+.lg-toggle {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lg-toggle:focus-visible {
+  box-shadow: 0 0 0 3px var(--lg-blue-soft), 0 0 0 1px var(--lg-blue);
+}
+.lg-toggle-track {
+  background: var(--lg-fill);
+  transition: background-color var(--lg-dur-slow) var(--lg-ease-standard);
+}
+.lg-toggle[data-state="checked"] .lg-toggle-track {
+  background: var(--lg-toggle-on);
+}
+.lg-toggle-knob {
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.06);
+  transition: transform 380ms var(--lg-ease-spring);
+}
+.lg-toggle:active .lg-toggle-knob {
+  transform-origin: center;
+}
+
+/* ── Dock ── */
+.lg-dock {
+  padding: 6px;
+  border-radius: 26px;
+}
+.lg-dock-horizontal {
+  border-radius: 28px;
+}
+.lg-dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 44px;
+  border-radius: 16px;
+  color: var(--lg-text-1);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--lg-dur-base) var(--lg-ease-spring);
+}
+.lg-dock-item:active {
+  transform: scale(0.92);
+}
+.lg-dock-item[aria-current="page"] {
+  color: var(--lg-blue);
+}
+.lg-dock-item:focus-visible {
+  outline: 2px solid var(--lg-blue);
+  outline-offset: -2px;
+}
+.lg-dock-item-labeled {
+  flex: 1;
+  width: auto;
+  min-width: 56px;
+  height: 52px;
+  gap: 2px;
+}
+.lg-dock-icon {
+  display: inline-flex;
+  transition: opacity var(--lg-dur-base);
+}
+.lg-dock-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.lg-dock-label {
+  font: 500 10px/1 var(--lg-font-sans);
+  color: var(--lg-text-2);
+}
+.lg-dock-item[aria-current="page"] .lg-dock-label {
+  color: var(--lg-blue);
+  font-weight: 600;
+}
+.lg-dock-badge {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--lg-red);
+  color: #fff;
+  font: 600 10px/16px var(--lg-font-sans);
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--lg-content);
+}
+.lg-dock-thumb {
+  border-radius: 16px;
+  background: var(--lg-blue-soft);
+  transition:
+    transform 420ms var(--lg-ease-spring),
+    width 300ms var(--lg-ease-out),
+    height 300ms var(--lg-ease-out);
+}
+
+/* ── Dynamic Island ── */
+.lg-island {
+  color: #f5f5f7;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lg-island:focus-visible {
+  outline: 2px solid var(--lg-blue);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+.lg-island-body {
+  background: radial-gradient(120% 140% at 30% 0%, #171b24 0%, #0b0e14 60%);
+  box-shadow: inset 0 1px 0 rgba(148, 197, 255, 0.25);
+  transition: width 380ms var(--lg-ease-out), box-shadow var(--lg-dur-slow);
+}
+.lg-island-content {
+  font: 600 12px/1 var(--lg-font-sans);
+  letter-spacing: 0.01em;
+}
+.lg-island-event {
+  animation: lg-fade-up 320ms var(--lg-ease-out) both;
+}
+.lg-island-tone {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+.lg-island-badge {
+  font: 700 11px/1 var(--lg-font-sans);
+}
+.lg-island-live {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
+}
+.lg-island-live[data-state="error"] {
+  background: #ff453a;
+  box-shadow: 0 0 8px rgba(255, 69, 58, 0.9);
+}
+.lg-island-live[data-state="connecting"] {
+  background: #ff9f0a;
+  box-shadow: 0 0 8px rgba(255, 159, 10, 0.9);
+}
+.lg-island-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: lg-pulse 2.4s var(--lg-ease-out) infinite;
+}
+
+/* ── Command bar ── */
+.lg-cmd-trigger-wrap {
+  width: 100%;
+  max-width: 260px;
+}
+.lg-cmd-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px 0 11px;
+  border-radius: 10px;
+  background: var(--lg-fill-2);
+  color: var(--lg-text-2);
+  font: 400 13px/1 var(--lg-font-sans);
+  transition: background var(--lg-dur-base);
+}
+.lg-cmd-trigger:hover {
+  background: var(--lg-fill);
+}
+.lg-cmd-trigger > span {
+  flex: 1;
+  text-align: left;
+}
+.lg-kbd {
+  font: 500 11px/1 var(--lg-font-sans);
+  padding: 3px 6px;
+  border-radius: 6px;
+  color: var(--lg-text-2);
+  background: var(--lg-content);
+  box-shadow: inset 0 0 0 0.5px var(--lg-separator-strong);
+}
+.lg-cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: lg-fade 180ms var(--lg-ease-out);
+}
+.dark .lg-cmd-overlay {
+  background: rgba(0, 0, 0, 0.5);
+}
+.lg-cmd {
+  position: fixed;
+  z-index: 61;
+  top: 12vh;
+  left: 50%;
+  width: min(640px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  padding: 10px;
+  border-radius: var(--lg-radius-dialog);
+  font-family: var(--lg-font-sans);
+  color: var(--lg-text-1);
+  animation: lg-cmd-in 260ms var(--lg-ease-out);
+}
+@keyframes lg-cmd-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+@keyframes lg-fade {
+  from {
+    opacity: 0;
+  }
+}
+.lg-cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 12px 0 14px;
+  background: var(--lg-content);
+}
+.lg-cmd-input-icon {
+  color: var(--lg-text-2);
+  flex: none;
+}
+.lg-cmd-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--lg-text-1);
+  font: 400 17px/1 var(--lg-font-sans);
+}
+.lg-cmd-input::placeholder {
+  color: var(--lg-text-2);
+}
+.lg-cmd-list {
+  max-height: min(56vh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 2px 2px;
+}
+.lg-cmd-group {
+  padding: 10px 10px 4px;
+  font: 600 11px/1 var(--lg-font-sans);
+  letter-spacing: 0.02em;
+  color: var(--lg-text-2);
+}
+.lg-cmd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.lg-cmd-item.is-active {
+  background: var(--lg-blue);
+  color: #fff;
+}
+.lg-cmd-item.is-active .lg-cmd-item-hint,
+.lg-cmd-item.is-active .lg-cmd-item-icon {
+  color: rgba(255, 255, 255, 0.8);
+}
+.lg-cmd-item-icon {
+  color: var(--lg-text-2);
+  display: inline-flex;
+}
+.lg-cmd-item-hint {
+  max-width: 40%;
+  font-size: 12px;
+  color: var(--lg-text-2);
+}
+.lg-cmd-empty {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--lg-text-2);
+  font-size: 14px;
+}

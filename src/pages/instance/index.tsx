@@ -10,12 +10,14 @@ import { useNodeList, type NodeBasicInfo } from "@/contexts/NodeListContext";
 import { liveDataToRecords } from "@/utils/RecordHelper";
 import LoadChart from "./LoadChart";
 import { DetailsGrid } from "@/components/DetailsGrid";
+import LiveSections from "./LiveSections";
+import "@/components/dashboard/dashboard.css";
 import { usePublicInfo } from "@/contexts/PublicInfoContext";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { AccountProvider } from "@/contexts/AccountContext";
 import { AnimatePresence, motion } from "motion/react";
 import { CONTROL_MOTION, MOTION_SPRING, SURFACE_MOTION } from "@/lib/motion";
-import { useSharedHero, sharedHeroStyle } from "@/lib/sharedElement";
+import { useSharedHero } from "@/lib/sharedElement";
 import { useViewTransitionActive } from "@/lib/viewTransitionState";
 import { Skeletonize, skeletonText } from "@/components/ui/skeleton";
 import { api } from "@/lib/http";
@@ -160,6 +162,7 @@ const InstanceServerList = memo(function InstanceServerList({
 });
 
 export default function InstancePage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { onRefresh, online, hasLiveData } = useLiveDataMeta();
   const { uuid } = useParams<{ uuid: string }>();
@@ -360,39 +363,11 @@ export default function InstancePage() {
           animate={{ opacity: 1, y: 0 }}
           transition={SURFACE_MOTION.enter.transition}
         >
-          {/* 旗帜自带 m-2：去掉它的左外边距，标题左边缘与下方信息卡、图表区对齐 */}
-          <h1 className="km-instance-title flex items-center flex-wrap [&_.km-flag]:ml-0">
-            <Skeletonize as="span" loading={nodeLoading} className="inline-flex">
-              <Flag flag={node?.region ?? ""} />
-            </Skeletonize>
-            <Text
-              size="3"
-              weight="bold"
-              wrap="nowrap"
-              as="span"
-              style={sharedHeroStyle(isSharedHero)}
-            >
-              {/* 节点列表没到时名称是一条与名字等宽的骨架，到达后原地淡入，不先闪 uuid */}
-              <Skeletonize as="span" loading={nodeLoading}>
-                {node?.name ?? (nodeLoading ? skeletonText(10) : uuid)}
-              </Skeletonize>
-            </Text>
-            <Text
-              size="1"
-              ml="2"
-              className="text-accent-6"
-              wrap="nowrap"
-            >
-              {node?.uuid}
-            </Text>
-          </h1>
-          {/* DetailsGrid 内部自行订阅 LiveDataContext，避免 2 秒实时推送带动整个实例页与图表重渲染 */}
-          <DetailsGrid
-            box
-            fullWidth
-            align="center"
+          <LiveSections
             uuid={uuid ?? ""}
             node={node}
+            nodeLoading={nodeLoading}
+            isSharedHero={isSharedHero}
           />
         </motion.div>
         {/*
@@ -400,7 +375,7 @@ export default function InstancePage() {
           外层不带 key，切换服务器时图表就地更新数据，不会整块重挂。
         */}
         <motion.div
-          className="w-full"
+          className="w-full flex flex-col gap-km-section"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
@@ -408,13 +383,26 @@ export default function InstancePage() {
             opacity: { ...SURFACE_MOTION.fade, delay: 0.06 },
           }}
         >
-          <AccountProvider>
-            <LoadChart
-              data={chartRecords}
-              realtimeLoading={recentLoading}
-              onRealtimeActiveChange={handleChartRealtimeChange}
-            />
-          </AccountProvider>
+          <section className="lg-card lg-section lg-detail-history">
+            <div className="lg-section-head">
+              <h2>{t("lg.detail.history", "历史监控记录")}</h2>
+            </div>
+            <AccountProvider>
+              <LoadChart
+                data={chartRecords}
+                realtimeLoading={recentLoading}
+                onRealtimeActiveChange={handleChartRealtimeChange}
+              />
+            </AccountProvider>
+          </section>
+          {/* 原有详情网格完整保留，作为「更多信息」 */}
+          <section className="lg-card lg-section lg-detail-more">
+            <div className="lg-section-head">
+              <h2>{t("lg.detail.more", "更多信息")}</h2>
+            </div>
+            {/* DetailsGrid 内部自行订阅 LiveDataContext，避免 2 秒实时推送带动整个实例页与图表重渲染 */}
+            <DetailsGrid box fullWidth align="center" uuid={uuid ?? ""} node={node} />
+          </section>
         </motion.div>
       </div>
     </div>

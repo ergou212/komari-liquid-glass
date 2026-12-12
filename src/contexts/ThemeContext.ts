@@ -15,7 +15,7 @@ export type Appearance = typeof allowedAppearances[number];
 
 export const THEME_DEFAULTS = {
   appearance: "system" as Appearance,
-  color: "iris" as Colors,
+  color: "blue" as Colors, // Liquid Glass：默认 Apple 系统蓝（#007AFF），用户仍可在外观里切换
 } as const;
 
 export interface ThemeContextType {

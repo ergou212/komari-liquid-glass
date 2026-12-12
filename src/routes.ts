@@ -47,6 +47,9 @@ export const routes: RouteObject[] = [
     ...page(() => import("./pages/_layout")),
     children: [
       { index: true, ...Index },
+      { path: "servers", ...page(() => import("./pages/servers")) },
+      { path: "history", ...page(() => import("./pages/history")) },
+      { path: "alerts", ...page(() => import("./pages/alerts")) },
       {
         path: "instance/:uuid",
         ...page(() => import("./pages/instance")),

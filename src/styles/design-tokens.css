@@ -1,0 +1,283 @@
+/*
+ * Komari Liquid Glass · Apple Design System — 设计令牌
+ * ------------------------------------------------------------
+ * 唯一的颜色 / 字体 / 圆角 / 间距 / 阴影 / 动效来源。
+ * 1. --lg-*  ：Liquid Glass 语义令牌（新组件直接使用）
+ * 2. 覆盖 Radix Themes 变量：后台等所有既有页面自动获得统一外观，无需改业务代码
+ * 3. 覆盖 shadcn / Tailwind 变量（--background、--card …）
+ * 见 DESIGN_SYSTEM.md
+ */
+
+:root {
+  /* ── 字体 ── */
+  --lg-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI",
+    system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --lg-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter",
+    "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --lg-font-mono: "SF Mono", ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo,
+    Consolas, monospace;
+
+  /* 字号阶梯（Apple HIG 近似：caption2 → largeTitle） */
+  --lg-text-caption2: 11px;
+  --lg-text-caption: 12px;
+  --lg-text-footnote: 13px;
+  --lg-text-subhead: 15px;
+  --lg-text-body: 17px;
+  --lg-text-title3: 20px;
+  --lg-text-title2: 22px;
+  --lg-text-title1: 28px;
+  --lg-text-large: 34px;
+  --lg-text-hero: 44px;
+
+  /* ── 圆角 ── */
+  --lg-radius-xs: 6px;
+  --lg-radius-control: 10px; /* 小型控件 */
+  --lg-radius-button: 12px; /* 普通按钮 */
+  --lg-radius-card: 18px; /* 数据卡片 */
+  --lg-radius-dialog: 24px; /* 大型弹窗 */
+  --lg-radius-float: 24px; /* 浮动玻璃面板 */
+  --lg-radius-pill: 999px;
+
+  /* ── 间距（4pt 网格） ── */
+  --lg-space-1: 4px;
+  --lg-space-2: 8px;
+  --lg-space-3: 12px;
+  --lg-space-4: 16px;
+  --lg-space-5: 20px;
+  --lg-space-6: 24px;
+  --lg-space-8: 32px;
+  --lg-space-10: 40px;
+  --lg-space-12: 48px;
+
+  /* ── 动效（与 src/lib/motion.ts、glass/engine/physics.ts 对齐） ── */
+  --lg-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --lg-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --lg-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1); /* CSS 近似 springQuint 过冲 */
+  --lg-dur-fast: 120ms;
+  --lg-dur-base: 180ms;
+  --lg-dur-slow: 320ms;
+
+  /* ── 浅色模式 ── */
+  --lg-bg: #f5f5f7;
+  --lg-bg-elevated: #ffffff;
+  --lg-content: #ffffff;
+  --lg-content-2: #fbfbfd;
+  --lg-fill: rgba(120, 120, 128, 0.12); /* systemFill */
+  --lg-fill-2: rgba(120, 120, 128, 0.08);
+  --lg-fill-3: rgba(118, 118, 128, 0.06);
+  --lg-text-1: #1d1d1f;
+  --lg-text-2: #86868b;
+  --lg-text-3: #aeaeb2;
+  --lg-separator: rgba(0, 0, 0, 0.06);
+  --lg-separator-strong: rgba(0, 0, 0, 0.1);
+  --lg-blue: #007aff;
+  --lg-blue-hover: #0a84ff;
+  --lg-blue-soft: rgba(0, 122, 255, 0.1);
+  --lg-green: #30d158;
+  --lg-green-ink: #248a3d; /* 浅底上的可读绿 */
+  --lg-orange: #ff9f0a;
+  --lg-orange-ink: #c93400;
+  --lg-red: #ff453a;
+  --lg-red-ink: #d70015;
+  --lg-indigo: #5e5ce6;
+  --lg-teal: #40c8e0;
+  --lg-ice: #38bdf8; /* Dinggao 冷蓝高光 */
+
+  /* 图表色（克制：蓝为主，其余只做区分） */
+  --lg-chart-1: #007aff;
+  --lg-chart-2: #30d158;
+  --lg-chart-3: #ff9f0a;
+  --lg-chart-4: #af52de;
+  --lg-chart-5: #40c8e0;
+  --lg-chart-grid: rgba(0, 0, 0, 0.05);
+  --lg-chart-axis: #86868b;
+
+  /* 阴影：环境阴影 + 接触阴影（Dinggao shadowShift 的 CSS 版） */
+  --lg-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
+  --lg-shadow-2: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --lg-shadow-3: 0 16px 40px rgba(0, 0, 0, 0.1), 0 3px 10px rgba(0, 0, 0, 0.05);
+  --lg-shadow-float: 0 18px 48px -12px rgba(15, 23, 42, 0.22), 0 4px 12px -4px rgba(15, 23, 42, 0.1);
+
+  /* 玻璃材质 */
+  --lg-glass-tint: rgba(255, 255, 255, 0.62);
+  --lg-glass-tint-strong: rgba(255, 255, 255, 0.82);
+  --lg-glass-border: rgba(255, 255, 255, 0.7);
+  --lg-glass-rim-hi: rgba(255, 255, 255, 0.95);
+  --lg-glass-rim-lo: rgba(56, 189, 248, 0.28);
+  --lg-glass-blur: 24px;
+  --lg-glass-saturate: 180%;
+}
+
+.dark {
+  --lg-bg: #050608;
+  --lg-bg-elevated: #111216;
+  --lg-content: #111216;
+  --lg-content-2: #16171c;
+  --lg-fill: rgba(120, 120, 128, 0.24);
+  --lg-fill-2: rgba(120, 120, 128, 0.16);
+  --lg-fill-3: rgba(118, 118, 128, 0.12);
+  --lg-text-1: #f5f5f7;
+  --lg-text-2: #98989d;
+  --lg-text-3: #636366;
+  --lg-separator: rgba(255, 255, 255, 0.08);
+  --lg-separator-strong: rgba(255, 255, 255, 0.12);
+  --lg-blue: #0a84ff;
+  --lg-blue-hover: #409cff;
+  --lg-blue-soft: rgba(10, 132, 255, 0.16);
+  --lg-green-ink: #30d158;
+  --lg-orange-ink: #ff9f0a;
+  --lg-red-ink: #ff453a;
+  --lg-chart-1: #0a84ff;
+  --lg-chart-grid: rgba(255, 255, 255, 0.06);
+  --lg-chart-axis: #98989d;
+
+  --lg-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --lg-shadow-2: 0 4px 16px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --lg-shadow-3: 0 16px 40px rgba(0, 0, 0, 0.6), 0 3px 10px rgba(0, 0, 0, 0.4);
+  --lg-shadow-float: 0 18px 48px -12px rgba(0, 0, 0, 0.75), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+
+  --lg-glass-tint: rgba(22, 23, 28, 0.58);
+  --lg-glass-tint-strong: rgba(22, 23, 28, 0.8);
+  --lg-glass-border: rgba(255, 255, 255, 0.1);
+  --lg-glass-rim-hi: rgba(255, 255, 255, 0.22);
+  --lg-glass-rim-lo: rgba(56, 189, 248, 0.22);
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * Radix Themes 覆盖：后台、终端、安装等既有页面统一外观
+ * 使用 .radix-themes 选择器（与 Radix 同级），在其样式之后加载即可生效
+ * ───────────────────────────────────────────────────────────── */
+.radix-themes {
+  --default-font-family: var(--lg-font-sans);
+  --heading-font-family: var(--lg-font-display);
+  --code-font-family: var(--lg-font-mono);
+  --strong-font-family: var(--lg-font-sans);
+  --em-font-family: var(--lg-font-sans);
+  --quote-font-family: var(--lg-font-sans);
+
+  --radius-1: var(--lg-radius-xs);
+  --radius-2: var(--lg-radius-control);
+  --radius-3: var(--lg-radius-button);
+  --radius-4: var(--lg-radius-card);
+  --radius-5: var(--lg-radius-dialog);
+  --radius-6: var(--lg-radius-dialog);
+  --radius-full: 999px;
+
+  --color-background: var(--lg-bg);
+  --color-panel-solid: var(--lg-content);
+  --color-panel-translucent: var(--lg-glass-tint-strong);
+  --color-surface: var(--lg-content);
+  --color-overlay: rgba(0, 0, 0, 0.28);
+  --backdrop-filter-panel: blur(var(--lg-glass-blur)) saturate(var(--lg-glass-saturate));
+
+  --shadow-2: var(--lg-shadow-1);
+  --shadow-3: var(--lg-shadow-2);
+  --shadow-4: var(--lg-shadow-2);
+  --shadow-5: var(--lg-shadow-3);
+  --shadow-6: var(--lg-shadow-float);
+
+  --letter-spacing-1: 0.0025em;
+  --letter-spacing-2: 0em;
+  --letter-spacing-3: -0.005em;
+  --letter-spacing-4: -0.01em;
+  --letter-spacing-5: -0.015em;
+  --letter-spacing-6: -0.02em;
+  --letter-spacing-7: -0.025em;
+  --letter-spacing-8: -0.03em;
+  --letter-spacing-9: -0.035em;
+}
+.radix-themes.dark,
+.dark .radix-themes {
+  --color-overlay: rgba(0, 0, 0, 0.55);
+}
+
+/* Apple 蓝：只替换 Radix blue 色阶的实色档，其余档保持 Radix 的可访问对比度 */
+.radix-themes [data-accent-color="blue"],
+.radix-themes[data-accent-color="blue"] {
+  --accent-9: #007aff;
+  --accent-10: #0a6fe8;
+  --accent-11: #0064d2;
+  --accent-contrast: #ffffff;
+  --focus-8: #007aff;
+}
+.dark .radix-themes [data-accent-color="blue"],
+.dark .radix-themes[data-accent-color="blue"],
+.radix-themes.dark[data-accent-color="blue"] {
+  --accent-9: #0a84ff;
+  --accent-10: #409cff;
+  --accent-11: #64b0ff;
+  --focus-8: #0a84ff;
+}
+
+/* 系统状态色对齐 Apple */
+.radix-themes [data-accent-color="green"],
+.radix-themes [data-accent-color="grass"] {
+  --accent-9: #30d158;
+}
+.radix-themes [data-accent-color="red"],
+.radix-themes [data-accent-color="tomato"] {
+  --accent-9: #ff453a;
+}
+.radix-themes [data-accent-color="orange"],
+.radix-themes [data-accent-color="amber"] {
+  --accent-9: #ff9f0a;
+}
+
+/* shadcn / Tailwind 语义变量 */
+:root {
+  --radius: var(--lg-radius-button);
+  --background: var(--lg-bg);
+  --foreground: var(--lg-text-1);
+  --card: var(--lg-content);
+  --card-foreground: var(--lg-text-1);
+  --popover: var(--lg-content);
+  --popover-foreground: var(--lg-text-1);
+  --muted: var(--lg-fill-2);
+  --muted-foreground: var(--lg-text-2);
+  --border: var(--lg-separator-strong);
+  --input: var(--lg-separator-strong);
+  --ring: var(--lg-blue);
+  --destructive: var(--lg-red);
+  --chart-1: var(--lg-chart-1);
+  --chart-2: var(--lg-chart-2);
+  --chart-3: var(--lg-chart-3);
+  --chart-4: var(--lg-chart-4);
+  --chart-5: var(--lg-chart-5);
+}
+.dark {
+  --background: var(--lg-bg);
+  --foreground: var(--lg-text-1);
+  --card: var(--lg-content);
+  --card-foreground: var(--lg-text-1);
+  --popover: var(--lg-content);
+  --popover-foreground: var(--lg-text-1);
+  --muted: var(--lg-fill-2);
+  --muted-foreground: var(--lg-text-2);
+  --border: var(--lg-separator-strong);
+  --input: var(--lg-separator-strong);
+}
+
+/* 全局基线 */
+html {
+  background: var(--lg-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-family: var(--lg-font-sans);
+  color: var(--lg-text-1);
+  background: var(--lg-bg);
+}
+
+/* 等宽数字：实时数据刷新不抖动 */
+.lg-num,
+.km-tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
+.lg-mono {
+  font-family: var(--lg-font-mono);
+  font-variant-numeric: tabular-nums;
+}

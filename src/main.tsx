@@ -3,6 +3,11 @@ import { createRoot } from "react-dom/client";
 import "./global.css";
 import { Theme } from "@radix-ui/themes";
 import "@radix-ui/themes/styles.css";
+// Komari Liquid Glass：设计令牌 → 玻璃材质 → 动效 → 组件，放在 Radix 之后以覆盖其变量
+import "./styles/design-tokens.css";
+import "./styles/liquid-glass.css";
+import "./styles/animations.css";
+import "./components/glass/glass.css";
 import {
   ThemeContext,
   THEME_DEFAULTS,
