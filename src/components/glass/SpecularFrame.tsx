@@ -20,7 +20,7 @@ type Props = {
 };
 
 function perimeterPoint(x: number, y: number, w: number, h: number, r: number, u: number) {
-  r = Math.min(r, w / 2, h / 2);
+  r = Math.max(0.001, Math.min(r, w / 2, h / 2));
   const sw = w - 2 * r;
   const sh = h - 2 * r;
   const arc = (Math.PI / 2) * r;
@@ -75,6 +75,8 @@ export function SpecularFrame({ children, active, radius = 14, className }: Prop
     const w = W - inset * 2;
     const h = H - inset * 2;
     const r = radius * dpr;
+    // 首帧尺寸可能还没测出来（弹窗打开动画中），尺寸无效时跳过本帧
+    if (!(w > 2 * r + 1 && h > 2 * r + 1) || !Number.isFinite(v.px) || !Number.isFinite(v.py)) return active;
 
     // 发丝描边
     ctx.beginPath();
