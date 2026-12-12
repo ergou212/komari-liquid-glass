@@ -1,5 +1,5 @@
 # Komari Liquid Glass 编译产物
 
-- komari-linux-amd64：Komari 后端（官方 29d7b9e，未改动）+ Liquid Glass 默认主题，直接替换原 komari 运行。
-- dist.tar.zst + komari-theme.json：官方格式的默认主题包。
-- 源码在 main 分支。
+- 版本：1.6.2-liquid-glass（官方后端 1.6.2 @ ae1ae2a，前端 b719221）
+- komari-linux-amd64 / komari-linux-arm64：官方后端源码未改动，只把内置界面换成 Liquid Glass（前台和后台）。
+- 由 GitHub Actions 自动编译，官方发新版后第二天自动更新。用 komari 菜单 1 安装/更新。
