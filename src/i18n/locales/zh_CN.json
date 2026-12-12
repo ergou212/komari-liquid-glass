@@ -2166,5 +2166,177 @@
     "mode": "显示模式"
   },
   "warn_https": "当前连接不是 HTTPS！您的敏感数据存在严重风险。请立即采取措施确保连接安全！复制操作可能无法使用！",
-  "warn_websocket": "RPC2 请求失败，请检查网络连接或服务器状态！"
+  "warn_websocket": "RPC2 请求失败，请检查网络连接或服务器状态！",
+  "lg": {
+    "admin": "管理后台",
+    "agent": {
+      "connection": "连接",
+      "created": "加入时间",
+      "lastReport": "最近上报",
+      "lost": "未连接",
+      "reporting": "正在上报",
+      "version": "Agent 版本"
+    },
+    "alert": {
+      "cpu": "CPU 使用率 {{v}}",
+      "disk": "磁盘使用率 {{v}}",
+      "expired": "已到期",
+      "expiry": "{{d}} 天后到期",
+      "memory": "内存使用率 {{v}}",
+      "offline": "服务器离线",
+      "traffic": "流量配额已用 {{v}}"
+    },
+    "alerts": {
+      "channels": "通知渠道",
+      "critical": "严重",
+      "desc": "根据每 2 秒的实时状态自动识别异常的服务器。",
+      "filter": "筛选",
+      "generalRules": "通知设置",
+      "none": "一切正常，没有需要关注的服务器",
+      "note": "这里的告警只在浏览器中计算、用于查看；邮件、Telegram 等通知由 Komari 后端按管理后台中的规则发送。",
+      "offlineRules": "离线通知规则",
+      "ruleExpiry": "到期",
+      "ruleExpiryV": "{{d}} 天内到期 / 已到期",
+      "ruleOffline": "离线",
+      "ruleOfflineV": "未出现在在线列表中（严重）",
+      "ruleTraffic": "流量配额",
+      "rules": "识别规则",
+      "waiting": "正在等待实时数据…",
+      "warning": "警告"
+    },
+    "arch": "架构",
+    "chart": {
+      "collecting": "正在收集实时数据（每 2 秒一个点）…",
+      "cpuAvg": "平均 CPU",
+      "down": "下行",
+      "error": "加载失败",
+      "fleet": "全部服务器 · 趋势",
+      "liveNote": "实时曲线从打开页面起记录；更长的范围来自服务端历史指标。",
+      "load": "平均负载",
+      "loadShort": "负载",
+      "loading": "正在加载历史数据…",
+      "memory": "内存使用率",
+      "metric": "指标",
+      "network": "网络",
+      "noData": "该时间范围内没有数据",
+      "range": "时间范围",
+      "up": "上行"
+    },
+    "cmd": {
+      "admin": "管理后台",
+      "empty": "没有匹配的结果",
+      "pages": "页面"
+    },
+    "connections": "连接 TCP / UDP",
+    "cores": "核心",
+    "coresN": "{{n}} 核",
+    "countOf": "{{shown}} / {{total}} 台",
+    "cpuModel": "CPU 型号",
+    "darkMode": "深色模式",
+    "detail": {
+      "history": "历史监控记录",
+      "more": "更多信息"
+    },
+    "display": "显示",
+    "filter": {
+      "all": "全部",
+      "allGroups": "全部分组",
+      "group": "分组",
+      "status": "状态"
+    },
+    "glassEffect": "液态玻璃光学效果",
+    "history": {
+      "avg": "均值",
+      "days": "{{n}} 天",
+      "desc": "对比各服务器的历史指标，数据来自服务端指标存储（按保留策略降采样）。",
+      "hours": "{{n}} 小时",
+      "metric": "指标",
+      "noNodes": "暂无服务器",
+      "nodes": "服务器",
+      "peak": "峰值",
+      "pick": "请选择至少一台服务器",
+      "summary": "窗口统计",
+      "window": "时间窗"
+    },
+    "island": {
+      "cameOnline": "已上线",
+      "connecting": "连接中",
+      "disconnected": "连接中断",
+      "live": "实时",
+      "wentOffline": "已离线"
+    },
+    "kernel": "内核",
+    "latency": "延迟",
+    "less": "收起",
+    "load": "负载",
+    "more": "更多",
+    "nav": {
+      "alerts": "告警",
+      "history": "历史记录",
+      "label": "主导航",
+      "overview": "总览",
+      "servers": "服务器"
+    },
+    "noMatch": "没有匹配的服务器",
+    "noServers": "还没有服务器。登录后台添加第一台服务器后，这里会显示实时数据。",
+    "none": "未配置",
+    "notifications": "通知中心",
+    "notify": {
+      "allClear": "一切正常，没有需要关注的服务器",
+      "derived": "基于实时数据",
+      "viewAll": "查看全部告警"
+    },
+    "overviewSub": "所有服务器的实时状态",
+    "processes": "进程",
+    "quota": "流量配额",
+    "range": {
+      "live": "实时"
+    },
+    "search": "搜索",
+    "searchPlaceholder": "搜索服务器、地区、系统，或跳转到页面…",
+    "searchPlaceholderShort": "搜索服务器、页面",
+    "searchServers": "搜索服务器",
+    "section": {
+      "agent": "Agent 状态",
+      "chart": "趋势图表",
+      "hardware": "硬件信息",
+      "load": "系统负载",
+      "network": "网络",
+      "overview": "总体数据",
+      "resources": "实时资源"
+    },
+    "serversSub": "{{online}} 台在线 · {{offline}} 台离线",
+    "sort": {
+      "cpu": "CPU 占用",
+      "default": "默认排序",
+      "disk": "磁盘占用",
+      "down": "下行速度",
+      "label": "排序",
+      "memory": "内存占用",
+      "name": "名称",
+      "up": "上行速度",
+      "uptime": "运行时间"
+    },
+    "stat": {
+      "allOnline": "全部在线",
+      "cpu": "平均 CPU",
+      "loadAvg": "平均负载 {{v}}",
+      "longest": "最长 {{v}}",
+      "memory": "总内存",
+      "needsAttention": "需要关注",
+      "network": "网络吞吐",
+      "ofTotal": "共 {{n}} 台 · {{r}} 个地区",
+      "offline": "离线服务器",
+      "online": "在线服务器",
+      "uptime": "累计运行时间",
+      "total": "共 {{n}} 台"
+    },
+    "totalTraffic": "累计流量 ↑ / ↓",
+    "updatedAgo": "{{s}} 秒前更新",
+    "uptime": "运行时间",
+    "view": "视图",
+    "viewGrid": "卡片",
+    "viewTable": "表格",
+    "virtualization": "虚拟化"
+  }
 }

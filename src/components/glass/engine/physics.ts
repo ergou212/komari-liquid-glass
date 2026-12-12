@@ -66,7 +66,7 @@ export function drawRoundedRect(
   h: number,
   r: number,
 ) {
-  const rad = Math.min(r, w * 0.5, h * 0.5);
+  const rad = Math.max(0, Math.min(r, Math.abs(w) * 0.5, Math.abs(h) * 0.5));
   ctx.beginPath();
   ctx.moveTo(x + rad, y);
   ctx.arcTo(x + w, y, x + w, y + h, rad);

@@ -2166,5 +2166,177 @@
     "mode": "顯示模式"
   },
   "warn_https": "當前連線不是 HTTPS！您的敏感資料存在嚴重風險。請立即採取措施確保連線安全！複製操作可能無法使用！",
-  "warn_websocket": "RPC2 請求失敗，請檢查網路連線或伺服器狀態！"
+  "warn_websocket": "RPC2 請求失敗，請檢查網路連線或伺服器狀態！",
+  "lg": {
+    "admin": "管理後臺",
+    "agent": {
+      "connection": "連線",
+      "created": "加入時間",
+      "lastReport": "最近上報",
+      "lost": "未連線",
+      "reporting": "正在上報",
+      "version": "Agent 版本"
+    },
+    "alert": {
+      "cpu": "CPU 使用率 {{v}}",
+      "disk": "磁碟使用率 {{v}}",
+      "expired": "已到期",
+      "expiry": "{{d}} 天后到期",
+      "memory": "記憶體使用率 {{v}}",
+      "offline": "伺服器離線",
+      "traffic": "流量配額已用 {{v}}"
+    },
+    "alerts": {
+      "channels": "通知渠道",
+      "critical": "嚴重",
+      "desc": "根據每 2 秒的實時狀態自動識別異常的伺服器。",
+      "filter": "篩選",
+      "generalRules": "通知設定",
+      "none": "一切正常，沒有需要關注的伺服器",
+      "note": "這裡的告警只在瀏覽器中計算、用於檢視；郵件、Telegram 等通知由 Komari 後端按管理後臺中的規則傳送。",
+      "offlineRules": "離線通知規則",
+      "ruleExpiry": "到期",
+      "ruleExpiryV": "{{d}} 天內到期 / 已到期",
+      "ruleOffline": "離線",
+      "ruleOfflineV": "未出現在線上列表中（嚴重）",
+      "ruleTraffic": "流量配額",
+      "rules": "識別規則",
+      "waiting": "正在等待實時資料…",
+      "warning": "警告"
+    },
+    "arch": "架構",
+    "chart": {
+      "collecting": "正在收集實時資料（每 2 秒一個點）…",
+      "cpuAvg": "平均 CPU",
+      "down": "下行",
+      "error": "載入失敗",
+      "fleet": "全部伺服器 · 趨勢",
+      "liveNote": "實時曲線從開啟頁面起記錄；更長的範圍來自服務端歷史指標。",
+      "load": "平均負載",
+      "loadShort": "負載",
+      "loading": "正在載入歷史資料…",
+      "memory": "記憶體使用率",
+      "metric": "指標",
+      "network": "網路",
+      "noData": "該時間範圍內沒有資料",
+      "range": "時間範圍",
+      "up": "上行"
+    },
+    "cmd": {
+      "admin": "管理後臺",
+      "empty": "沒有匹配的結果",
+      "pages": "頁面"
+    },
+    "connections": "連線 TCP / UDP",
+    "cores": "核心",
+    "coresN": "{{n}} 核",
+    "countOf": "{{shown}} / {{total}} 臺",
+    "cpuModel": "CPU 型號",
+    "darkMode": "深色模式",
+    "detail": {
+      "history": "歷史監控記錄",
+      "more": "更多資訊"
+    },
+    "display": "顯示",
+    "filter": {
+      "all": "全部",
+      "allGroups": "全部分組",
+      "group": "分組",
+      "status": "狀態"
+    },
+    "glassEffect": "液態玻璃光學效果",
+    "history": {
+      "avg": "均值",
+      "days": "{{n}} 天",
+      "desc": "對比各伺服器的歷史指標，資料來自服務端指標儲存（按保留策略降取樣）。",
+      "hours": "{{n}} 小時",
+      "metric": "指標",
+      "noNodes": "暫無伺服器",
+      "nodes": "伺服器",
+      "peak": "峰值",
+      "pick": "請選擇至少一臺伺服器",
+      "summary": "視窗統計",
+      "window": "時間窗"
+    },
+    "island": {
+      "cameOnline": "已上線",
+      "connecting": "連線中",
+      "disconnected": "連線中斷",
+      "live": "實時",
+      "wentOffline": "已離線"
+    },
+    "kernel": "核心",
+    "latency": "延遲",
+    "less": "收起",
+    "load": "負載",
+    "more": "更多",
+    "nav": {
+      "alerts": "告警",
+      "history": "歷史記錄",
+      "label": "主導航",
+      "overview": "總覽",
+      "servers": "伺服器"
+    },
+    "noMatch": "沒有匹配的伺服器",
+    "noServers": "還沒有伺服器。登入後臺新增第一臺伺服器後，這裡會顯示實時資料。",
+    "none": "未配置",
+    "notifications": "通知中心",
+    "notify": {
+      "allClear": "一切正常，沒有需要關注的伺服器",
+      "derived": "基於實時資料",
+      "viewAll": "檢視全部告警"
+    },
+    "overviewSub": "所有伺服器的實時狀態",
+    "processes": "程序",
+    "quota": "流量配額",
+    "range": {
+      "live": "實時"
+    },
+    "search": "搜尋",
+    "searchPlaceholder": "搜尋伺服器、地區、系統，或跳轉到頁面…",
+    "searchPlaceholderShort": "搜尋伺服器、頁面",
+    "searchServers": "搜尋伺服器",
+    "section": {
+      "agent": "Agent 狀態",
+      "chart": "趨勢圖表",
+      "hardware": "硬體資訊",
+      "load": "系統負載",
+      "network": "網路",
+      "overview": "總體資料",
+      "resources": "實時資源"
+    },
+    "serversSub": "{{online}} 臺線上 · {{offline}} 臺離線",
+    "sort": {
+      "cpu": "CPU 佔用",
+      "default": "預設排序",
+      "disk": "磁碟佔用",
+      "down": "下行速度",
+      "label": "排序",
+      "memory": "記憶體佔用",
+      "name": "名稱",
+      "up": "上行速度",
+      "uptime": "執行時間"
+    },
+    "stat": {
+      "allOnline": "全部線上",
+      "cpu": "平均 CPU",
+      "loadAvg": "平均負載 {{v}}",
+      "longest": "最長 {{v}}",
+      "memory": "總記憶體",
+      "needsAttention": "需要關注",
+      "network": "網路吞吐",
+      "ofTotal": "共 {{n}} 臺 · {{r}} 個地區",
+      "offline": "離線伺服器",
+      "online": "線上伺服器",
+      "uptime": "累計執行時間",
+      "total": "共 {{n}} 臺"
+    },
+    "totalTraffic": "累計流量 ↑ / ↓",
+    "updatedAgo": "{{s}} 秒前更新",
+    "uptime": "執行時間",
+    "view": "檢視",
+    "viewGrid": "卡片",
+    "viewTable": "表格",
+    "virtualization": "虛擬化"
+  }
 }

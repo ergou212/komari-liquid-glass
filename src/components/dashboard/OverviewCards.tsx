@@ -39,7 +39,9 @@ export const OverviewCards = memo(function OverviewCards({ summary: s, loading }
         </div>
         <Big>{dash ? "—" : <AnimatedNumber value={s!.online} />}</Big>
         <div className="lg-stat-foot lg-num">
-          {dash ? " " : t("lg.stat.ofTotal", { defaultValue: "共 {{n}} 台 · {{r}} 个地区", n: s!.total, r: s!.regions })}
+          {dash ? " " : s!.regions > 0
+                ? t("lg.stat.ofTotal", { defaultValue: "共 {{n}} 台 · {{r}} 个地区", n: s!.total, r: s!.regions })
+                : t("lg.stat.total", { defaultValue: "共 {{n}} 台", n: s!.total })}
         </div>
       </div>
 

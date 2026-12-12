@@ -8,6 +8,7 @@ import "./styles/design-tokens.css";
 import "./styles/liquid-glass.css";
 import "./styles/animations.css";
 import "./components/glass/glass.css";
+import "./styles/admin.css";
 import {
   ThemeContext,
   THEME_DEFAULTS,

@@ -1,0 +1,150 @@
+/*
+ * Komari Liquid Glass · 管理后台与登录页
+ * 只做视觉：玻璃顶栏、半透明侧栏、白色内容画布、Apple 式列表高亮。
+ * 所有功能、路由、接口保持原样（AdminPanelBar / login 的逻辑未改动）。
+ */
+
+/* ── 外壳 ── */
+.km-admin-layout {
+  background:
+    radial-gradient(1200px 600px at 0% -10%, color-mix(in srgb, var(--lg-blue) 8%, transparent), transparent 60%),
+    var(--lg-bg) !important;
+  font-family: var(--lg-font-sans);
+}
+
+/* 顶栏：液态玻璃 */
+.km-admin-panel-topbar {
+  position: relative;
+  z-index: 20;
+  margin: 8px 8px 0;
+  border-radius: var(--lg-radius-float);
+  background: var(--lg-glass-tint);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 0 0.5px var(--lg-separator-strong),
+    var(--lg-shadow-float);
+}
+.km-admin-panel-topbar > .rt-Flex {
+  border-bottom: 0 !important;
+  padding: 6px 10px !important;
+}
+.km-admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--lg-font-display);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+
+/* 侧栏：半透明材质、无硬分隔线 */
+.km-admin-panel-nav {
+  margin: 8px 0 8px 8px;
+  border-radius: var(--lg-radius-float);
+}
+.km-admin-panel-nav > .rt-Flex {
+  border-right: 0 !important;
+  background: color-mix(in srgb, var(--lg-bg-elevated) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-radius: var(--lg-radius-float);
+  box-shadow: inset 0 0 0 0.5px var(--lg-separator);
+  min-height: 100%;
+}
+@media (max-width: 767px) {
+  .km-admin-panel-nav {
+    margin: 0;
+  }
+  .km-admin-panel-nav > .rt-Flex {
+    border-radius: 0 var(--lg-radius-float) var(--lg-radius-float) 0;
+    background: var(--lg-glass-tint-strong, var(--lg-glass-tint));
+    box-shadow: var(--lg-shadow-float);
+  }
+}
+.km-admin-panel-nav .rt-Text {
+  font-size: 14px !important;
+}
+.km-admin-panel-nav .rounded-md,
+.km-sidebar-item {
+  border-radius: var(--lg-radius-control) !important;
+}
+.km-admin-panel-nav .hover\:bg-accent-3:hover,
+.km-admin-panel-nav .group:hover .group-hover\:bg-accent-3 {
+  background: var(--lg-fill-2) !important;
+}
+
+/* 内容画布：白色卡片，大圆角，留出与玻璃顶栏一致的间距 */
+.km-admin-panel-content {
+  padding: 8px;
+}
+.km-admin-panel-content > div {
+  background: var(--lg-bg-elevated) !important;
+  border-radius: var(--lg-radius-float) !important;
+  box-shadow: inset 0 0 0 0.5px var(--lg-separator), var(--lg-shadow-2);
+}
+@media (max-width: 767px) {
+  .km-admin-panel-content {
+    padding: 6px;
+  }
+  .km-admin-panel-content > div {
+    border-radius: var(--lg-radius-card) !important;
+  }
+}
+
+/* 后台里的卡片：内容画布已是白色，卡片改用分组底色（类似 iOS 设置的分组列表） */
+.km-admin-panel-content .rt-Card {
+  --card-background-color: var(--lg-bg) !important;
+}
+.dark .km-admin-panel-content .rt-Card {
+  --card-background-color: color-mix(in srgb, var(--lg-bg-elevated) 70%, #fff 4%) !important;
+}
+
+/* 表格：去掉网格线，只保留细分隔 */
+.km-admin-panel-content .rt-TableRoot {
+  border-radius: var(--lg-radius-card);
+}
+.km-admin-panel-content .rt-TableColumnHeaderCell {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lg-text-2);
+  text-transform: none;
+}
+
+/* ── 登录页 ── */
+.km-login-page {
+  position: relative;
+  background:
+    radial-gradient(900px 520px at 15% 0%, color-mix(in srgb, var(--lg-blue) 16%, transparent), transparent 65%),
+    radial-gradient(700px 500px at 100% 100%, color-mix(in srgb, var(--lg-chart-4, #af52de) 12%, transparent), transparent 60%),
+    var(--lg-bg) !important;
+  font-family: var(--lg-font-sans);
+}
+.km-login-card.rt-Card {
+  border-radius: var(--lg-radius-dialog) !important;
+  --card-background-color: transparent !important;
+  background: var(--lg-glass-tint-strong, var(--lg-glass-tint));
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.6),
+    inset 0 0 0 0.5px var(--lg-separator-strong),
+    var(--lg-shadow-float);
+}
+.km-login-card .rt-Heading {
+  font-family: var(--lg-font-display);
+  letter-spacing: -0.02em;
+}
+.km-login-mark {
+  display: flex;
+  margin-bottom: 14px;
+}
+.km-login-input.rt-TextFieldRoot {
+  --text-field-height: 44px;
+  border-radius: var(--lg-radius-button) !important;
+}
+.km-login-card .rt-Button[data-size="3"],
+.km-login-card .rt-Button {
+  border-radius: var(--lg-radius-button) !important;
+}

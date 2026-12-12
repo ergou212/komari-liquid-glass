@@ -2166,5 +2166,177 @@
     "mode": "View Mode"
   },
   "warn_https": "The current connection is not HTTPS! Your sensitive data is at serious risk. Take immediate action to secure the connection! Copy may not available!",
-  "warn_websocket": "RPC2 request failed, please check the network connection or server status!"
+  "warn_websocket": "RPC2 request failed, please check the network connection or server status!",
+  "lg": {
+    "admin": "Admin",
+    "agent": {
+      "connection": "Connection",
+      "created": "Joined",
+      "lastReport": "Last report",
+      "lost": "Disconnected",
+      "reporting": "Reporting",
+      "version": "Agent version"
+    },
+    "alert": {
+      "cpu": "CPU usage {{v}}",
+      "disk": "Disk usage {{v}}",
+      "expired": "Expired",
+      "expiry": "Expires in {{d}} days",
+      "memory": "Memory usage {{v}}",
+      "offline": "Server offline",
+      "traffic": "Traffic quota used {{v}}"
+    },
+    "alerts": {
+      "channels": "Notification channels",
+      "critical": "Critical",
+      "desc": "Servers that need attention, detected from the live status every 2 seconds.",
+      "filter": "Filter",
+      "generalRules": "Notification settings",
+      "none": "All clear. No servers need attention.",
+      "note": "These alerts are computed in the browser for viewing only. Email, Telegram and other notifications are sent by the Komari backend using the rules in the admin panel.",
+      "offlineRules": "Offline notification rules",
+      "ruleExpiry": "Expiry",
+      "ruleExpiryV": "Expires within {{d}} days / expired",
+      "ruleOffline": "Offline",
+      "ruleOfflineV": "Not in the online list (critical)",
+      "ruleTraffic": "Traffic quota",
+      "rules": "Detection rules",
+      "waiting": "Waiting for live data…",
+      "warning": "Warning"
+    },
+    "arch": "Architecture",
+    "chart": {
+      "collecting": "Collecting live data (one point every 2 seconds)…",
+      "cpuAvg": "Average CPU",
+      "down": "Download",
+      "error": "Failed to load",
+      "fleet": "All servers · Trend",
+      "liveNote": "The live curve starts when you open the page. Longer ranges come from server-side history.",
+      "load": "Average load",
+      "loadShort": "Load",
+      "loading": "Loading history…",
+      "memory": "Memory usage",
+      "metric": "Metric",
+      "network": "Network",
+      "noData": "No data in this range",
+      "range": "Time range",
+      "up": "Upload"
+    },
+    "cmd": {
+      "admin": "Admin",
+      "empty": "No results",
+      "pages": "Pages"
+    },
+    "connections": "Connections TCP / UDP",
+    "cores": "Cores",
+    "coresN": "{{n}} cores",
+    "countOf": "{{shown}} / {{total}}",
+    "cpuModel": "CPU model",
+    "darkMode": "Dark mode",
+    "detail": {
+      "history": "Monitoring history",
+      "more": "More information"
+    },
+    "display": "Display",
+    "filter": {
+      "all": "All",
+      "allGroups": "All groups",
+      "group": "Group",
+      "status": "Status"
+    },
+    "glassEffect": "Liquid glass optics",
+    "history": {
+      "avg": "Avg",
+      "days": "{{n}} days",
+      "desc": "Compare historical metrics across servers, from the server-side metric store (downsampled per retention policy).",
+      "hours": "{{n}} hours",
+      "metric": "Metric",
+      "noNodes": "No servers yet",
+      "nodes": "Servers",
+      "peak": "Peak",
+      "pick": "Select at least one server",
+      "summary": "Window statistics",
+      "window": "Time window"
+    },
+    "island": {
+      "cameOnline": "came online",
+      "connecting": "Connecting",
+      "disconnected": "Disconnected",
+      "live": "Live",
+      "wentOffline": "went offline"
+    },
+    "kernel": "Kernel",
+    "latency": "Latency",
+    "less": "Less",
+    "load": "Load",
+    "more": "More",
+    "nav": {
+      "alerts": "Alerts",
+      "history": "History",
+      "label": "Main navigation",
+      "overview": "Overview",
+      "servers": "Servers"
+    },
+    "noMatch": "No matching servers",
+    "noServers": "No servers yet. Add your first server in the admin panel and live data will appear here.",
+    "none": "Not set",
+    "notifications": "Notifications",
+    "notify": {
+      "allClear": "All clear. No servers need attention.",
+      "derived": "From live data",
+      "viewAll": "View all alerts"
+    },
+    "overviewSub": "Live status of all servers",
+    "processes": "Processes",
+    "quota": "Traffic quota",
+    "range": {
+      "live": "Live"
+    },
+    "search": "Search",
+    "searchPlaceholder": "Search servers, regions, systems, or jump to a page…",
+    "searchPlaceholderShort": "Search servers, pages",
+    "searchServers": "Search servers",
+    "section": {
+      "agent": "Agent status",
+      "chart": "Trend chart",
+      "hardware": "Hardware",
+      "load": "System load",
+      "network": "Network",
+      "overview": "Overview",
+      "resources": "Live resources"
+    },
+    "serversSub": "{{online}} online · {{offline}} offline",
+    "sort": {
+      "cpu": "CPU usage",
+      "default": "Default order",
+      "disk": "Disk usage",
+      "down": "Download speed",
+      "label": "Sort",
+      "memory": "Memory usage",
+      "name": "Name",
+      "up": "Upload speed",
+      "uptime": "Uptime"
+    },
+    "stat": {
+      "allOnline": "All online",
+      "cpu": "Average CPU",
+      "loadAvg": "Load avg {{v}}",
+      "longest": "Longest {{v}}",
+      "memory": "Total memory",
+      "needsAttention": "Needs attention",
+      "network": "Network throughput",
+      "ofTotal": "{{n}} total · {{r}} regions",
+      "offline": "Offline",
+      "online": "Online",
+      "uptime": "Total uptime",
+      "total": "{{n}} total"
+    },
+    "totalTraffic": "Total traffic ↑ / ↓",
+    "updatedAgo": "Updated {{s}}s ago",
+    "uptime": "Uptime",
+    "view": "View",
+    "viewGrid": "Cards",
+    "viewTable": "Table",
+    "virtualization": "Virtualization"
+  }
 }

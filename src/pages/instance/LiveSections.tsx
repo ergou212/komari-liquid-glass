@@ -31,6 +31,9 @@ function useRelativeTime(ts: string | number | undefined) {
   return Math.max(0, Math.round((now - t) / 1000));
 }
 
+/** agent 在没有 GPU 时上报 "None" */
+const hasGpu = (name?: string) => !!name && name.trim() !== "" && name !== "None";
+
 export const LiveSections = memo(function LiveSections({
   uuid,
   node,
@@ -131,7 +134,7 @@ export const LiveSections = memo(function LiveSections({
               percent={node?.swap_total ? swapPct : null}
               detail={node?.swap_total ? `${has ? formatBytes(live!.swap.used) : "—"} / ${formatBytes(node.swap_total)}` : t("lg.none", "未配置")}
             />
-            {live?.gpu && (
+            {live?.gpu && hasGpu(node?.gpu_name) && (
               <Meter label="GPU" percent={has ? live.gpu.average_usage : null} detail={node?.gpu_name || undefined} />
             )}
           </div>
@@ -227,10 +230,10 @@ export const LiveSections = memo(function LiveSections({
             <dd className="lg-num">{node ? formatBytes(node.mem_total) : "—"}</dd>
             <dt>{t("nodeCard.disk", "磁盘")}</dt>
             <dd className="lg-num">{node ? formatBytes(node.disk_total) : "—"}</dd>
-            {node?.gpu_name && (
+            {hasGpu(node?.gpu_name) && (
               <>
                 <dt>GPU</dt>
-                <dd>{node.gpu_name}</dd>
+                <dd>{node?.gpu_name}</dd>
               </>
             )}
             <dt>{t("lg.kernel", "内核")}</dt>

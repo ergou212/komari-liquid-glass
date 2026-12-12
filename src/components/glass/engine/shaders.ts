@@ -110,12 +110,15 @@ void main() {
   // 凸透镜：边缘强折射 + 中心轻微放大
   float rimProfile = pow(edgeT, 2.05);
   vec2 p = px - u_center;
-  vec2 disp = (-grad * rimProfile * u_rim * u_scale - p * u_coreMag) / u_res;
+  // 小尺寸控件上 rim 折射量按镜片短边封顶，避免把镜片下的文字/图标拉成彩虹
+  float rimPx = min(u_rim * u_scale, rr * 0.42);
+  vec2 rimDisp = -grad * rimProfile * rimPx / u_res;
+  vec2 coreDisp = -p * u_coreMag / u_res;
 
-  // RGB 色散 1.12 / 1.00 / 0.88
-  vec4 sR = sampleScene(uv + disp * 1.12);
-  vec4 sG = sampleScene(uv + disp * 1.00);
-  vec4 sB = sampleScene(uv + disp * 0.88);
+  // RGB 色散 1.12 / 1.00 / 0.88（只作用于边缘折射，中心放大区保持无色差、文字清晰）
+  vec4 sR = sampleScene(uv + coreDisp + rimDisp * 1.12);
+  vec4 sG = sampleScene(uv + coreDisp + rimDisp * 1.00);
+  vec4 sB = sampleScene(uv + coreDisp + rimDisp * 0.88);
   vec3 body = mix(vec3(0.972, 0.980, 0.992), vec3(0.125, 0.13, 0.15), u_dark);
   vec3 refr = vec3(mix(body.r, sR.r, sR.a), mix(body.g, sG.g, sG.a), mix(body.b, sB.b, sB.a));
 

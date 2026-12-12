@@ -1,9 +1,9 @@
 {
-  "name": "Komari",
+  "name": "Komari Liquid Glass",
   "short": "default",
-  "description": "Komari default theme",
-  "version": "1.0.0",
-  "author": "Akizon77",
+  "description": "Komari default theme · Apple-style Liquid Glass redesign (WebGL2 glass components with CSS fallback)",
+  "version": "2.0.0-liquid-glass",
+  "author": "Akizon77 · Liquid Glass redesign",
   "url": "https://github.com/komari-monitor/komari-web",
   "preview": "dist/assets/edit_117847723_p0.webp",
   "configuration": {

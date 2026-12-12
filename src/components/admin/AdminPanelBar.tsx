@@ -1,3 +1,4 @@
+import { KomariMark } from "@/components/layout/KomariMark";
 import { Cross1Icon, ExitIcon } from "@radix-ui/react-icons";
 import {
   Button,
@@ -232,7 +233,7 @@ const AdminPanelBar = ({ content, onboardingReady = false }: AdminPanelBarProps)
           height: "100vh",
           width: "100vw",
           overflow: "hidden",
-          backgroundColor: "var(--accent-1)",
+          backgroundColor: "var(--lg-bg)",
         }}
       >
         {/* Navbar */}
@@ -263,7 +264,10 @@ const AdminPanelBar = ({ content, onboardingReady = false }: AdminPanelBarProps)
                 <TablerMenu2 />
               </IconButton>
               <a href="/" target="_blank" rel="noopener noreferrer">
-                <label className="text-xl font-bold">Komari</label>
+                <label className="km-admin-brand text-xl font-bold">
+                  <KomariMark size={22} />
+                  Komari
+                </label>
               </a>
               {updateAvailable && releasesSince.length > 0 && (
                 <Tips
@@ -365,7 +369,7 @@ const AdminPanelBar = ({ content, onboardingReady = false }: AdminPanelBarProps)
             // 侧栏自身可滚动：layoutScroll 让 layoutId 高亮块在滚动后仍按正确位置滑动
             layoutScroll
             style={{
-              backgroundColor: "var(--accent-1)",
+              backgroundColor: "transparent",
               height: "100%",
               position: isMobile ? "absolute" : "relative",
               zIndex: isMobile ? 10 : 1,
@@ -608,7 +612,7 @@ const AdminPanelBar = ({ content, onboardingReady = false }: AdminPanelBarProps)
           animate={sidebarOpen ? "open" : "closed"}
           className="km-admin-panel-content"
           style={{
-            backgroundColor: "var(--accent-3)",
+            backgroundColor: "transparent",
             display: isMobile && sidebarOpen ? "none" : "block",
             height: "100%", // Ensure the container takes full height
             minHeight: 0,
@@ -617,7 +621,7 @@ const AdminPanelBar = ({ content, onboardingReady = false }: AdminPanelBarProps)
         >
           <div
             style={{
-              backgroundColor: "var(--accent-1)",
+              backgroundColor: "transparent",
               height: "100%",
               minHeight: 0,
               borderRadius: "0",

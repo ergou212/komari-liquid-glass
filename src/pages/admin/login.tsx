@@ -1,3 +1,4 @@
+import { KomariMark } from "@/components/layout/KomariMark";
 import { useEffect } from "react";
 import { Badge, Button, Card, Flex, Heading, SegmentedControl, Text } from "@radix-ui/themes";
 import { ArrowLeft, LoaderCircle, LogIn, ShieldCheck } from "lucide-react";
@@ -92,6 +93,9 @@ const AdminLoginPage = () => {
             <AutoHeight>
               <Flex direction="column" gap="5">
                 <div>
+                  <div className="km-login-mark" aria-hidden>
+                    <KomariMark size={44} />
+                  </div>
                   <Heading size="6">
                     {requireTwoFactor ? t("login.two_factor") : t("login.title")}
                   </Heading>

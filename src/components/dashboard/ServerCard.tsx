@@ -197,7 +197,7 @@ export const ServerCard = memo(function ServerCard({ node, live, online, liveLoa
               />
               <Row k={t("lg.virtualization", "虚拟化")} v={node.virtualization || "—"} />
               <Row k={t("lg.kernel", "内核")} v={node.kernel_version || "—"} />
-              {node.gpu_name && <Row k="GPU" v={node.gpu_name} />}
+              {node.gpu_name && node.gpu_name !== "None" && <Row k="GPU" v={node.gpu_name} />}
             </dl>
             <div className="lg-server-tags">
               <PriceTags
