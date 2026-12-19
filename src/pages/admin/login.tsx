@@ -24,7 +24,7 @@ import { SPACE } from "@/lib/spacing";
 const AdminLoginPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { account, loading, refresh } = useAccount();
   const { publicInfo, isLoading: publicInfoLoading } = usePublicInfo();
   const redirect = resolveLoginRedirect(searchParams.get("redirect"));
@@ -36,6 +36,7 @@ const AdminLoginPage = () => {
     twoFactor,
     setTwoFactor,
     requireTwoFactor,
+    oauthPending,
     useRecoveryCode,
     setRecoveryMode,
     goBackToCredentials,
@@ -44,19 +45,37 @@ const AdminLoginPage = () => {
     busy,
     login,
   } = useLogin({
+    onCancelOAuth2FA: () => {
+      if (searchParams.has("oauth_2fa")) {
+        const next = new URLSearchParams(searchParams);
+        next.delete("oauth_2fa");
+        setSearchParams(next, { replace: true });
+      }
+    },
     onSuccess: async () => {
       await refresh();
+      const oauthRedirect = sessionStorage.getItem("oauth_redirect");
+      if (oauthRedirect) {
+        sessionStorage.removeItem("oauth_redirect");
+        navigate(resolveLoginRedirect(oauthRedirect), { replace: true });
+        return;
+      }
       navigate(redirect, { replace: true });
     },
   });
   const passwordLoginEnabled = !publicInfo?.disable_password_login;
   const oauthEnabled = !!publicInfo?.oauth_enable;
-  const canSubmit =
-    passwordLoginEnabled &&
-    username.trim() !== "" &&
-    password !== "" &&
-    (!requireTwoFactor ||
-      (useRecoveryCode ? twoFactor.trim() !== "" : twoFactor.replace(/\D/g, "").length === 6));
+  const showFormSection = passwordLoginEnabled || Boolean(oauthPending);
+  const twoFactorReady = useRecoveryCode
+    ? twoFactor.trim() !== ""
+    : twoFactor.replace(/\D/g, "").length === 6;
+  const canSubmit = oauthPending
+    ? twoFactorReady
+    : passwordLoginEnabled &&
+      username.trim() !== "" &&
+      password !== "" &&
+      (!requireTwoFactor || twoFactorReady);
+  const activeIdentityLabel = oauthPending?.username || username.trim();
 
   useEffect(() => {
     if (!loading && account?.logged_in) {
@@ -114,7 +133,7 @@ const AdminLoginPage = () => {
                   }}
                 >
                   <Flex direction="column" gap="5">
-                    {passwordLoginEnabled && (
+                    {showFormSection && (
                       <div className="overflow-x-hidden px-0.5 -mx-0.5">
                         <SlideSwap
                           swapKey={requireTwoFactor ? "step-2fa" : "step-credentials"}
@@ -133,10 +152,12 @@ const AdminLoginPage = () => {
                                   <ArrowLeft size={14} />
                                   {t("login.back_to_credentials")}
                                 </Button>
-                                <Badge color="gray" variant="soft" size="1">
-                                  <ShieldCheck size={12} />
-                                  {username.trim()}
-                                </Badge>
+                                {activeIdentityLabel ? (
+                                  <Badge color="gray" variant="soft" size="1">
+                                    <ShieldCheck size={12} />
+                                    {activeIdentityLabel}
+                                  </Badge>
+                                ) : null}
                               </Flex>
 
                               <SegmentedControl.Root
@@ -254,9 +275,9 @@ const AdminLoginPage = () => {
                       </div>
                     )}
 
-                    {(passwordLoginEnabled || oauthEnabled) && (
+                    {(showFormSection || oauthEnabled) && (
                       <Flex direction="column" gap="2">
-                        {passwordLoginEnabled && (
+                        {showFormSection && (
                           <MotionButton
                             type="submit"
                             className="w-full"
